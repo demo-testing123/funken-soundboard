@@ -1,0 +1,188 @@
+{
+ "S01": {
+  "datei": "audio/varianten/01_S01_B.mp3",
+  "absicht": "vertraute Begrüßung – kommt auf Zuruf, freut sich, neckt leicht",
+  "teile": [
+   {
+    "text": "Da bin ich schon!",
+    "rate": "+8%",
+    "pitch": "+23Hz",
+    "pause": 0.4
+   },
+   {
+    "text": "Ich dachte, du wolltest heute mal ohne mich auskommen.",
+    "rate": "-2%",
+    "pitch": "+19Hz"
+   }
+  ],
+  "dauer": 4.39,
+  "lufs": -16.5,
+  "tp": -1.9
+ },
+ "S05": {
+  "datei": "audio/varianten/01_S05_B.mp3",
+  "absicht": "humorvolle Bemerkung – „Super!“ ehrlich begeistert, kurze Pause, dann trocken die Pointe",
+  "teile": [
+   {
+    "text": "Super!",
+    "rate": "+5%",
+    "pitch": "+24Hz",
+    "pause": 0.6
+   },
+   {
+    "text": "Dann schaffst du jetzt sechs Aufgaben in einer Stunde.",
+    "rate": "-4%",
+    "pitch": "+18Hz"
+   }
+  ],
+  "dauer": 4.15,
+  "lufs": -16.5,
+  "tp": -1.9
+ },
+ "S08": {
+  "datei": "audio/varianten/02_S08_B.mp3",
+  "absicht": "einfühlsame Nachfrage – ruhiger, etwas tiefer, echtes Interesse",
+  "teile": [
+   {
+    "text": "Kannst du das verstehen?",
+    "rate": "-8%",
+    "pitch": "+17Hz"
+   }
+  ],
+  "dauer": 1.65,
+  "lufs": -16.3,
+  "tp": -2.2
+ },
+ "S31": {
+  "datei": "audio/varianten/07_S31_B.mp3",
+  "absicht": "warmer, persönlicher Abschluss – ruhig, zuversichtlich, nicht feierlich",
+  "teile": [
+   {
+    "text": "Dann haben wir beide ja noch einiges vor.",
+    "rate": "-7%",
+    "pitch": "+18Hz"
+   }
+  ],
+  "dauer": 2.51,
+  "lufs": -16.1,
+  "tp": -2.2
+ },
+ "S01_P1": {
+  "id": "S01",
+  "gruppe": "prosodie",
+  "name": "P1 · Satzzeichen „…“",
+  "datei": "audio/varianten/01_S01_P1.mp3",
+  "absicht": "ein Durchgang; Auslassungszeichen am Ende: Satz klingt offen, schmunzelnd aus",
+  "teile": [
+   {
+    "text": "Da bin ich schon! Ich dachte, du wolltest heute mal ohne mich auskommen …"
+   }
+  ],
+  "dauer": 4.94,
+  "lufs": -16.5,
+  "tp": -1.9
+ },
+ "S01_P2": {
+  "id": "S01",
+  "gruppe": "prosodie",
+  "name": "P2 · Satzzeichen „?“",
+  "datei": "audio/varianten/01_S01_P2.mp3",
+  "absicht": "ein Durchgang; Fragezeichen: neckende, ansteigende Melodie am Ende",
+  "teile": [
+   {
+    "text": "Da bin ich schon! Ich dachte, du wolltest heute mal ohne mich auskommen?"
+   }
+  ],
+  "dauer": 4.94,
+  "lufs": -16.6,
+  "tp": -1.9
+ },
+ "S01_P3": {
+  "id": "S01",
+  "gruppe": "prosodie",
+  "name": "P3 · Kunstpause vor „ohne mich“",
+  "datei": "audio/varianten/01_S01_P3.mp3",
+  "absicht": "ein Durchgang; „…“ als Pointenpause vor „ohne mich“, dann Frage-Melodie",
+  "teile": [
+   {
+    "text": "Da bin ich schon! Ich dachte, du wolltest heute mal … ohne mich auskommen?"
+   }
+  ],
+  "dauer": 5.33,
+  "lufs": -16.8,
+  "tp": -1.9
+ },
+ "S01_P4": {
+  "id": "S01",
+  "gruppe": "prosodie",
+  "name": "P4 · wie P3 + lebendiger Auftakt",
+  "datei": "audio/varianten/01_S01_P4.mp3",
+  "absicht": "„Da bin ich schon!“ schneller, höher, etwas lauter; Pause 0,3 s; zweiter Satz ruhiger und tiefer",
+  "teile": [
+   {
+    "text": "Da bin ich schon!",
+    "rate": "+10%",
+    "pitch": "+25Hz",
+    "volume": "+10%",
+    "pause": 0.3
+   },
+   {
+    "text": "Ich dachte, du wolltest heute mal … ohne mich auskommen?",
+    "rate": "-3%",
+    "pitch": "+19Hz"
+   }
+  ],
+  "dauer": 4.83,
+  "lufs": -16.9,
+  "tp": -1.9
+ },
+ "S01_P5": {
+  "id": "S01",
+  "gruppe": "prosodie",
+  "name": "P5 · wie P4 + Betonung „ohne mich“",
+  "datei": "audio/varianten/01_S01_P5.mp3",
+  "absicht": "zusätzlich „ohne mich auskommen?“ als eigener Teil: langsamer, höher, lauter",
+  "teile": [
+   {
+    "text": "Da bin ich schon!",
+    "rate": "+10%",
+    "pitch": "+25Hz",
+    "volume": "+10%",
+    "pause": 0.3
+   },
+   {
+    "text": "Ich dachte, du wolltest heute mal …",
+    "rate": "+0%",
+    "pitch": "+20Hz",
+    "pause": 0.12
+   },
+   {
+    "text": "ohne mich auskommen?",
+    "rate": "-6%",
+    "pitch": "+23Hz",
+    "volume": "+15%"
+   }
+  ],
+  "dauer": 4.75,
+  "lufs": -16.6,
+  "tp": -1.9
+ },
+ "S01_KILLIAN": {
+  "id": "S01",
+  "gruppe": "killian",
+  "name": "Killian",
+  "datei": "audio/varianten/01_S01_Killian.mp3",
+  "absicht": "Hörprobe de-DE-KillianNeural, Tempo ±0 %, Tonhöhe ±0 Hz, sonst gleiche Nachbearbeitung",
+  "teile": [
+   {
+    "text": "Da bin ich schon! Ich dachte, du wolltest heute mal ohne mich auskommen.",
+    "voice": "de-DE-KillianNeural",
+    "rate": "+0%",
+    "pitch": "+0Hz"
+   }
+  ],
+  "dauer": 4.96,
+  "lufs": -16.5,
+  "tp": -1.8
+ }
+}

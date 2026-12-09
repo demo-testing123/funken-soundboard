@@ -1,0 +1,200 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<title>Stimmvergleich SMARTy · bisher / Variante B</title>
+<link rel="stylesheet" href="../gemeinsam/cd.css">
+<style>
+  body { margin: 0; padding: 2rem 3rem; background: var(--cd-nachtblau, #0C1530); color: #fff; font-family: 'DM Sans', system-ui, sans-serif; }
+  h1 { font-weight: 500; font-size: 1.5rem; margin: 0 0 .3rem; }
+  p.hinweis { opacity: .75; margin: 0 0 1.6rem; max-width: 60rem; }
+  .satz { border: 1px solid rgba(26,150,160,.45); border-radius: 12px; padding: 1rem 1.3rem; margin-bottom: 1rem; max-width: 60rem; }
+  .kopf { display: flex; gap: 1rem; align-items: baseline; }
+  .id { color: #FFBD59; font-weight: 700; }
+  .absicht { opacity: .7; font-size: .95rem; }
+  .text { font-size: 1.25rem; margin: .5rem 0 .8rem; }
+  button { font: inherit; font-size: 1rem; padding: .55rem 1.1rem; margin-right: .6rem; border-radius: 8px; cursor: pointer;
+           border: 2px solid #1A96A0; background: transparent; color: #fff; }
+  button.b { border-color: #FFBD59; }
+  button.an { background: #1A96A0; }
+  button.b.an { background: #FFBD59; color: #0C1530; }
+  .dauer { opacity: .6; font-size: .85rem; margin-left: .3rem; }
+  #stopp { border-color: #c0392b; }
+  select { font: inherit; font-size: 1rem; padding: .45rem; margin: .6rem 0 .8rem; background: #0C1530; color: #fff;
+           border: 1px solid #1A96A0; border-radius: 8px; max-width: 100%; }
+  #klangInfo { margin-top: .7rem; }
+  .knoepfe button { margin-bottom: .5rem; }
+  .info { margin-top: .4rem; min-height: 1.3em; }
+</style>
+</head>
+<body>
+<h1>Stimmvergleich SMARTy</h1>
+<p class="hinweis">Abnahme der Show-Dateien: Abschnitt „Klang“ → Satz wählen → <b>▶ wie Regie</b> (Taste <b>0</b>), beliebig oft, ohne Einfluss auf den Showablauf. Die Vergleiche darunter nutzen die bisherige Stimme (Rückfall, Robo 0,2). Wortlaut identisch, Variante B ändert nur Tempo, Tonhöhe und Pausen je Satzteil. Tasten: <b>1–4</b> bisher, <b>Umschalt + 1–4</b> Variante B, <b>Esc</b> Stopp.</p>
+<div id="liste"></div>
+<div class="satz">
+  <div class="kopf"><span class="id">Klang</span><span class="absicht">Show-Datei wählen · <b>▶ wie Regie</b> = aktuelle Show-Einstellung (Taste 0) · A–E frühere Klangvergleiche auf gleiche Lautheit (A–E)</span></div>
+  <select id="klangDatei"></select>
+  <div id="klangKnoepfe"></div>
+  <div class="absicht" id="klangInfo">▶ wie Regie: Robo 0, Kompressor 1,8:1 ab −16 dB (Show-Einstellung) · A Robo 0,20, Kompressor 3:1 ab −20 dB (wie Regie) · B Robo 0,14 (−30 %) · C Robo 0,10 (−50 %), Kompressor 1,8:1 ab −16 dB · D Robo 0,05 (−75 %), Kompressor wie C · E wie D, Stimme 1,5 Halbtöne tiefer bei gleichem Tempo</div>
+</div>
+<div id="prosodie"></div>
+<button id="stopp">■ Stopp</button>
+<script>
+(async () => {
+  const j = (u) => fetch(u, { cache: 'no-store' }).then((r) => r.json());
+  const [ablauf, stimmen, varianten, regieQuelle] = await Promise.all([
+    j('../daten/ablauf.json'), j('../daten/stimmen.json'), j('../audio/varianten/varianten_protokoll.json'),
+    fetch('../regie.js', { cache: 'no-store' }).then((r) => r.text())]);
+  // Robo-Kette direkt aus regie.js übernehmen – damit klingt der Vergleich genau wie in der Show.
+  const baueKette = new Function('return ' + regieQuelle.slice(regieQuelle.indexOf('function baueKette'), regieQuelle.indexOf('const ketten')).trim())();
+  const ALT = stimmen.SMARTy_rueckfall || stimmen.SMARTy;   // bisherige Stimme (Rückfall)
+  const altDatei = (d) => '../' + (ALT.ordner ? ALT.ordner + '/' + d.split('/').pop() : d);
+  let ctx, kette, laeuft = null, knopf = null;
+  const puffer = {};
+  const stopp = () => { if (laeuft) { try { laeuft.stop(); } catch (e) {} laeuft = null; } if (knopf) knopf.classList.remove('an'); knopf = null; };
+  async function spiele(url, b, ziel) {
+    if (!ctx) { ctx = new AudioContext(); kette = baueKette(ctx, ALT.robo || 0, ctx.destination); }
+    await ctx.resume();
+    stopp();
+    puffer[url] = puffer[url] || await ctx.decodeAudioData(await (await fetch(url, { cache: 'no-store' })).arrayBuffer());
+    const eingang = ziel ? await ziel() : kette.input;
+    const s = ctx.createBufferSource(); s.buffer = puffer[url]; s.connect(eingang); s.start();
+    laeuft = s; knopf = b; b.classList.add('an');
+    s.onended = () => { if (laeuft === s) stopp(); };
+  }
+  const tasten = [];
+  Object.keys(varianten).filter((id) => !varianten[id].gruppe).forEach((id, i) => {
+    const e = ablauf.eintraege.find((x) => x.id === id), v = varianten[id];
+    const d = document.createElement('div'); d.className = 'satz';
+    d.innerHTML = `<div class="kopf"><span class="id">${id}</span><span class="absicht"></span></div><div class="text"></div>`;
+    d.querySelector('.absicht').textContent = v.absicht; d.querySelector('.text').textContent = e.text;
+    const a = document.createElement('button'); a.textContent = `${i + 1} · bisher`;
+    const b = document.createElement('button'); b.className = 'b'; b.textContent = `⇧${i + 1} · Variante B`;
+    a.onclick = () => spiele(altDatei(e.datei), a); b.onclick = () => spiele('../' + v.datei, b);
+    d.append(a, b); document.getElementById('liste').append(d); tasten.push([a, b]);
+  });
+  // Klangvergleich: gleiche Datei, Robo-Kette aus regie.js mit anderem Anteil; bei C den Kompressor danach sanfter stellen.
+  const ROBO = ALT.robo || 0;
+  const KLANG = [
+    { n: 'A', name: 'bisher', robo: ROBO },
+    { n: 'B', name: 'Robo −30 %', robo: ROBO * 0.7 },
+    { n: 'C', name: 'Robo −50 %, Kompression sanfter', robo: ROBO * 0.5, sanft: true },
+    { n: 'D', name: 'Robo −75 %, Kompression sanfter', robo: ROBO * 0.25, sanft: true },
+    { n: 'E', name: 'wie D, Stimmlage 1,5 Halbtöne tiefer', robo: ROBO * 0.25, sanft: true, tiefer: true },
+  ];
+  // E: Datei langsamer abspielen (tiefer), dann mit tonhöhenerhaltendem Tempo zurück auf Originaltempo.
+  const R = 2 ** (-1.5 / 12), tief = {};
+  function wav(b) {
+    const d = b.getChannelData(0), n = d.length, v = new DataView(new ArrayBuffer(44 + n * 2));
+    const w = (o, s) => [...s].forEach((c, i) => v.setUint8(o + i, c.charCodeAt(0)));
+    w(0, 'RIFF'); v.setUint32(4, 36 + n * 2, true); w(8, 'WAVEfmt '); v.setUint32(16, 16, true); v.setUint16(20, 1, true);
+    v.setUint16(22, 1, true); v.setUint32(24, b.sampleRate, true); v.setUint32(28, b.sampleRate * 2, true);
+    v.setUint16(32, 2, true); v.setUint16(34, 16, true); w(36, 'data'); v.setUint32(40, n * 2, true);
+    for (let i = 0; i < n; i++) v.setInt16(44 + i * 2, Math.max(-1, Math.min(1, d[i])) * 32767, true);
+    return new Blob([v], { type: 'audio/wav' });
+  }
+  async function tieferVorbereiten(url) {
+    if (tief[url]) return tief[url];
+    const buf = puffer[url], off = new OfflineAudioContext(1, Math.ceil(buf.length / R), buf.sampleRate);
+    const s = off.createBufferSource(); s.buffer = buf; s.playbackRate.value = R; s.connect(off.destination); s.start();
+    const b = await off.startRendering();
+    return (tief[url] = { puffer: b, url: URL.createObjectURL(wav(b)) });
+  }
+  let elE = null;
+  async function spieleTiefer(url, b, k) {
+    if (!ctx) { ctx = new AudioContext(); kette = baueKette(ctx, stimmen.SMARTy.robo || 0, ctx.destination); }
+    await ctx.resume();
+    stopp();
+    puffer[url] = puffer[url] || await ctx.decodeAudioData(await (await fetch(url, { cache: 'no-store' })).arrayBuffer());
+    const t = await tieferVorbereiten(url);
+    if (!elE) {
+      const g = ctx.createGain(); g.connect(ctx.destination);
+      live.E = { g, input: klangKette(ctx, k, g) };
+      elE = new Audio(); ctx.createMediaElementSource(elE).connect(live.E.input);
+    }
+    const key = url + '|E';
+    if (!(key in angleich)) angleich[key] = (await effektivwert(puffer[url], KLANG[0])) / (await effektivwert(t.puffer, k));
+    live.E.g.gain.value = angleich[key];
+    elE.src = t.url; elE.preservesPitch = true; elE.defaultPlaybackRate = elE.playbackRate = 1 / R;
+    const ich = { stop: () => elE.pause() };
+    laeuft = ich; knopf = b; b.classList.add('an');
+    elE.onended = () => { if (laeuft === ich) stopp(); };
+    await elE.play();
+  }
+  function klangKette(c, k, ziel) {
+    let comp; const orig = c.createDynamicsCompressor;
+    c.createDynamicsCompressor = function () { return (comp = orig.call(c)); };
+    const r = baueKette(c, k.robo, ziel);
+    delete c.createDynamicsCompressor;
+    if (k.sanft) { comp.threshold.value = -16; comp.ratio.value = 1.8; }
+    if (k.komp) { comp.threshold.value = k.komp.schwelle; comp.ratio.value = k.komp.verhaeltnis; }
+    return r.input;
+  }
+  async function effektivwert(buf, k) {
+    const off = new OfflineAudioContext(1, buf.length, buf.sampleRate);
+    const s = off.createBufferSource(); s.buffer = buf; s.connect(klangKette(off, k, off.destination)); s.start();
+    const d = (await off.startRendering()).getChannelData(0); let q = 0; for (const x of d) q += x * x;
+    return Math.sqrt(q / d.length);
+  }
+  const angleich = {}, live = {}, klangTasten = [];
+  const sel = document.getElementById('klangDatei');
+  for (const e of ablauf.eintraege.filter((x) => x.art === 'sprache' && x.sprecher === 'SMARTy')) sel.add(new Option(`${e.id} – ${e.text}`, '../' + e.datei));
+  sel.onchange = stopp;
+  // ▶ wie Regie: gewählte Show-Datei mit der aktuellen Regie-Einstellung (stimmen.json SMARTy), ohne Pegelangleich.
+  const REGIE = { robo: stimmen.SMARTy.robo || 0, komp: stimmen.SMARTy.kompressor };
+  let regieKette = null;
+  const regieKnopf = document.createElement('button'); regieKnopf.textContent = '▶ wie Regie (0)'; regieKnopf.className = 'b';
+  regieKnopf.onclick = () => spiele(sel.value, regieKnopf, async () => regieKette || (regieKette = klangKette(ctx, REGIE, ctx.destination)));
+  document.getElementById('klangKnoepfe').append(regieKnopf);
+  KLANG.forEach((k) => {
+    const b = document.createElement('button'); b.textContent = `${k.n} · ${k.name}`; if (k.n !== 'A') b.className = 'b';
+    b.onclick = () => { const url = sel.value; if (k.tiefer) return spieleTiefer(url, b, k); spiele(url, b, async () => {
+      if (!live[k.n]) { const g = ctx.createGain(); g.connect(ctx.destination); live[k.n] = { g, input: klangKette(ctx, k, g) }; }
+      const key = url + '|' + k.n;
+      if (!(key in angleich)) angleich[key] = k.n === 'A' ? 1 : (await effektivwert(puffer[url], KLANG[0])) / (await effektivwert(puffer[url], k));
+      live[k.n].g.gain.value = angleich[key];
+      return live[k.n].input;
+    }); };
+    document.getElementById('klangKnoepfe').append(b); klangTasten.push(b);
+  });
+  // Sprachmelodie: alle Fassungen eines Satzes mit Klang D (Robo −75 %, sanftere Kompression).
+  const pros = Object.values(varianten).filter((v) => v.gruppe === 'prosodie');
+  if (pros.length) {
+    const e = ablauf.eintraege.find((x) => x.id === pros[0].id);
+    const box = document.getElementById('prosodie'); box.className = 'satz';
+    box.innerHTML = `<div class="kopf"><span class="id">${e.id} · Sprachmelodie</span><span class="absicht">alle mit Klang D · gesprochene Wörter identisch, nur Satzzeichen, Pausen, Tempo, Tonhöhe und Lautstärke je Teil</span></div><div class="text"></div><div class="knoepfe"></div><div class="absicht info"></div>`;
+    box.querySelector('.text').textContent = e.text;
+    const liste = [['bisher', altDatei(e.datei), 'Ausgangsfassung (v1, Christoph)'],
+      ...(varianten[e.id] ? [['Variante B', '../' + varianten[e.id].datei, varianten[e.id].absicht]] : []),
+      ...pros.map((v) => [v.name, '../' + v.datei, `${v.absicht} · gesprochen: ${v.teile.map((t) => t.text).join(' ')}`])];
+    // Killian: einmal ohne Robo-Effekt (gleiche EQ/Kompression wie D), einmal mit Klang D.
+    const OHNE = { n: 'K0', robo: 0, sanft: true };
+    for (const v of Object.values(varianten).filter((x) => x.gruppe === 'killian')) {
+      liste.push([`${v.name} ohne Robo`, '../' + v.datei, `${v.absicht} · ohne Robo-Effekt, EQ und Kompression wie D`, OHNE]);
+      liste.push([`${v.name} mit Robo −75 %`, '../' + v.datei, `${v.absicht} · mit Klang D`, KLANG[3]]);
+    }
+    const ketten = new Map();
+    for (const [name, url, info, klang = KLANG[3]] of liste) {
+      const b = document.createElement('button'); b.textContent = name; if (name !== 'bisher') b.className = 'b';
+      b.onclick = () => { box.querySelector('.info').textContent = info; spiele(url, b, async () => {
+        if (!ketten.has(klang)) ketten.set(klang, klangKette(ctx, klang, ctx.destination));
+        return ketten.get(klang);
+      }); };
+      box.querySelector('.knoepfe').append(b);
+    }
+  }
+
+  document.getElementById('stopp').onclick = stopp;
+  document.addEventListener('keydown', (ev) => {
+    if (ev.key === 'Escape') return stopp();
+    if (ev.code === 'Digit0' || ev.code === 'Numpad0') { ev.preventDefault(); return regieKnopf.click(); }
+    if (ev.target === sel && !/^[a-e0]$/i.test(ev.key)) return;
+    const kl = { a: 0, b: 1, c: 2, d: 3, e: 4 }[ev.key.toLowerCase()];
+    if (kl !== undefined && !ev.ctrlKey && !ev.altKey) { ev.preventDefault(); return klangTasten[kl].click(); }
+    const n = Number(ev.code.replace('Digit', '')) - 1;
+    if (tasten[n]) tasten[n][ev.shiftKey ? 1 : 0].click();
+  });
+})();
+</script>
+</body>
+</html>

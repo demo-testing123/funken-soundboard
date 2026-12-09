@@ -1,0 +1,222 @@
+{
+ "titel": "START IT SMART – Aus einem Funken entsteht Zukunft",
+ "eintraege": [
+  {
+   "id": "S01",
+   "art": "sprache",
+   "sprecher": "SMARTy",
+   "text": "Da bin ich schon! Ich dachte, du wolltest heute mal ohne mich auskommen.",
+   "datei": "audio/01_S01.mp3"
+  },
+  {
+   "id": "S02",
+   "art": "sprache",
+   "sprecher": "SMARTy",
+   "text": "Meine technische Kompetenz?",
+   "datei": "audio/01_S02.mp3"
+  },
+  {
+   "id": "S03",
+   "art": "sprache",
+   "sprecher": "SMARTy",
+   "text": "Na gut. Dann bleibe ich ein bisschen bei dir.",
+   "datei": "audio/01_S03.mp3"
+  },
+  {
+   "id": "S04",
+   "art": "sprache",
+   "sprecher": "SMARTy",
+   "text": "Ihr entwickelt Technologien, um Zeit zu sparen. Und dann nutzt ihr die gewonnene Zeit, um noch mehr Aufgaben zu erledigen.",
+   "datei": "audio/01_S04.mp3"
+  },
+  {
+   "id": "S05",
+   "art": "sprache",
+   "sprecher": "SMARTy",
+   "text": "Super! Dann schaffst du jetzt sechs Aufgaben in einer Stunde.",
+   "datei": "audio/01_S05.mp3"
+  },
+  {
+   "id": "S06",
+   "art": "sprache",
+   "sprecher": "SMARTy",
+   "text": "Oder für einen Spaziergang mit mir.",
+   "datei": "audio/01_S06.mp3"
+  },
+  {
+   "id": "S07",
+   "art": "sprache",
+   "sprecher": "SMARTy",
+   "text": "Wie meinst du das?",
+   "datei": "audio/02_S07.mp3"
+  },
+  {
+   "id": "S08",
+   "art": "sprache",
+   "sprecher": "SMARTy",
+   "text": "Kannst du das verstehen?",
+   "datei": "audio/02_S08.mp3"
+  },
+  {
+   "id": "S09",
+   "art": "sprache",
+   "sprecher": "SMARTy",
+   "text": "Aber du arbeitest trotzdem gerne mit mir zusammen.",
+   "datei": "audio/02_S09.mp3"
+  },
+  {
+   "id": "S10",
+   "art": "sprache",
+   "sprecher": "SMARTy",
+   "text": "Dann muss ich wohl auch gar kein Mensch werden.",
+   "datei": "audio/02_S10.mp3"
+  },
+  {
+   "id": "S11",
+   "art": "sprache",
+   "sprecher": "SMARTy",
+   "text": "Wollen wir dazu noch unsere KI fragen?",
+   "datei": "audio/02_S11.mp3"
+  },
+  {
+   "id": "S12",
+   "art": "sprache",
+   "sprecher": "SMARTy",
+   "text": "Man kann also gemeinsam etwas entdecken, ohne gleich alles gut finden zu müssen?",
+   "datei": "audio/02_S12.mp3"
+  },
+  {
+   "id": "S13",
+   "art": "sprache",
+   "sprecher": "SMARTy",
+   "text": "Sag mal, wenn du dir eine Zukunft wünschen könntest, in der Menschen und Technik sinnvoll zusammenarbeiten – wie würde die aussehen?",
+   "datei": "audio/03_S13.mp3"
+  },
+  {
+   "id": "S14",
+   "art": "sprache",
+   "sprecher": "SMARTy",
+   "text": "Komm, lass uns gemeinsam mal einen Blick in so eine mögliche Zukunft werfen.",
+   "datei": "audio/03_S14.mp3"
+  },
+  {
+   "id": "S15",
+   "art": "sprache",
+   "sprecher": "SMARTy",
+   "text": "Das wäre doch eine schöne Zukunft. Aber wie kommen wir eigentlich dorthin?",
+   "datei": "audio/04_S15.mp3"
+  },
+  {
+   "id": "S16",
+   "art": "sprache",
+   "sprecher": "SMARTy",
+   "text": "Haben deine Eltern eigentlich gewusst, wie deine Welt heute aussehen würde?",
+   "datei": "audio/04_S16.mp3"
+  },
+  {
+   "id": "S17",
+   "art": "sprache",
+   "sprecher": "SMARTy",
+   "text": "Aber sie haben dir doch trotzdem Dinge mitgegeben, die dir heute helfen.",
+   "datei": "audio/04_S17.mp3"
+  },
+  {
+   "id": "S18",
+   "art": "sprache",
+   "sprecher": "SMARTy",
+   "text": "Ihr wollt also nicht nur, dass eure Kinder später in dieser Welt zurechtkommen. Ihr wollt, dass sie diese Welt mitgestalten können?",
+   "datei": "audio/04_S18.mp3"
+  },
+  {
+   "id": "S19",
+   "art": "sprache",
+   "sprecher": "SMARTy",
+   "text": "Ist das nicht eigentlich das, was wir beide die ganze Zeit versuchen?",
+   "datei": "audio/04_S19.mp3"
+  },
+  {
+   "id": "S20",
+   "art": "sprache",
+   "sprecher": "SMARTy",
+   "text": "Die Technik?",
+   "datei": "audio/05_S20.mp3"
+  },
+  {
+   "id": "S21",
+   "art": "sprache",
+   "sprecher": "SMARTy",
+   "text": "Aber warum sollen Kinder eigentlich noch selbst nach Lösungen suchen, wenn eine künstliche Intelligenz ihnen innerhalb weniger Sekunden eine Antwort geben kann?",
+   "datei": "audio/05_S21.mp3"
+  },
+  {
+   "id": "S22",
+   "art": "sprache",
+   "sprecher": "SMARTy",
+   "text": "Aber die KI wäre doch schneller.",
+   "datei": "audio/05_S22.mp3"
+  },
+  {
+   "id": "S23",
+   "art": "sprache",
+   "sprecher": "SMARTy",
+   "text": "Dann ist das Wichtigste in eurem Makerspace vielleicht gar nicht das, was die Kinder dort herstellen.",
+   "datei": "audio/05_S23.mp3"
+  },
+  {
+   "id": "S24",
+   "art": "sprache",
+   "sprecher": "SMARTy",
+   "text": "Und dabei darf ich euch helfen?",
+   "datei": "audio/05_S24.mp3"
+  },
+  {
+   "id": "S25",
+   "art": "sprache",
+   "sprecher": "SMARTy",
+   "text": "Sag mal, warum sprechen wir eigentlich die ganze Zeit nur über Kinder? Wenn ich mir euch Erwachsene so anschaue, könntet ihr doch bestimmt auch noch einiges entdecken.",
+   "datei": "audio/06_S25.mp3"
+  },
+  {
+   "id": "S26",
+   "art": "sprache",
+   "sprecher": "SMARTy",
+   "text": "Gibt es für menschliche Neugier eigentlich ein Ablaufdatum?",
+   "datei": "audio/06_S26.mp3"
+  },
+  {
+   "id": "S27",
+   "art": "sprache",
+   "sprecher": "SMARTy",
+   "text": "Eine Art großer Makerspace für die ganze Gesellschaft?",
+   "datei": "audio/06_S27.mp3"
+  },
+  {
+   "id": "S28",
+   "art": "sprache",
+   "sprecher": "SMARTy",
+   "text": "Aber vielleicht erinnern sie sich daran, wie es sich angefühlt hat, zum ersten Mal selbst etwas zum Funktionieren zu bringen.",
+   "datei": "audio/07_S28.mp3"
+  },
+  {
+   "id": "S29",
+   "art": "sprache",
+   "sprecher": "SMARTy",
+   "text": "Und dass jemand da war, der ihnen zugetraut hat, es zu schaffen.",
+   "datei": "audio/07_S29.mp3"
+  },
+  {
+   "id": "S30",
+   "art": "sprache",
+   "sprecher": "SMARTy",
+   "text": "Und wenn sie diesen Funken irgendwann an andere weitergeben?",
+   "datei": "audio/07_S30.mp3"
+  },
+  {
+   "id": "S31",
+   "art": "sprache",
+   "sprecher": "SMARTy",
+   "text": "Dann haben wir beide ja noch einiges vor.",
+   "datei": "audio/07_S31.mp3"
+  }
+ ]
+}

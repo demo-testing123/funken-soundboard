@@ -1,0 +1,52 @@
+{
+  "_quelle": "SMARTy seit 09.12.2026: de-DE-KillianNeural ±0 %/±0 Hz wie freigegebene Hörprobe (ohne Robo-Effekt; Kompressor 1,8:1 ab −16 dB wie im Stimmvergleich). Rückfall: SMARTy_rueckfall (Kinderuni-Stimme, Robo 0,2), Dateien in audio/rueckfall_christoph, Tag sprache-v1-2026-12-09. KI unverändert. KI seit 09.12.2026: de-DE-SeraphinaMultilingualNeural ±0/±0, ohne Effekt; Rückfall KI_rueckfall (Tanja), Tag sprache-ki-tanja-2026-12-09.",
+  "SMARTy": {
+    "name": "SMARTy (Killian)",
+    "tts": {
+      "voice": "de-DE-KillianNeural",
+      "pitch": "+0Hz",
+      "rate": "+0%"
+    },
+    "robo": 0,
+    "kompressor": {
+      "schwelle": -16,
+      "verhaeltnis": 1.8
+    },
+    "klang": {}
+  },
+  "KI": {
+    "name": "KI (Seraphina Multilingual)",
+    "tts": {
+      "voice": "de-DE-SeraphinaMultilingualNeural",
+      "pitch": "+0Hz",
+      "rate": "+0%"
+    },
+    "robo": 0,
+    "klang": {}
+  },
+  "SMARTy_rueckfall": {
+    "name": "SMARTy (Christoph, Kinderuni) – Rückfall",
+    "tts": {
+      "voice": "de-DE-ChristophNeural",
+      "pitch": "+20Hz",
+      "rate": "+3%"
+    },
+    "robo": 0.2,
+    "klang": {},
+    "ordner": "audio/rueckfall_christoph"
+  },
+  "KI_rueckfall": {
+    "name": "KI (Tanja, Kinderuni) – Rückfall",
+    "tts": {
+      "voice": "de-DE-TanjaNeural",
+      "pitch": "+0Hz",
+      "rate": "-6%"
+    },
+    "robo": 0,
+    "klang": {
+      "digital": 1,
+      "praesenz": 2.5
+    },
+    "ordner": "audio/rueckfall_ki_tanja"
+  }
+}

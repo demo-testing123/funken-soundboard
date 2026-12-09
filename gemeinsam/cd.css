@@ -1,0 +1,24 @@
+/* START IT SMART – Corporate Design als zentrale Designvariablen (Regie und Leinwand).
+ * Grundfarben laut CD-Gestaltungsauftrag: Petrol, Warmgold, Weiß aus dem Originallogo; Nachtblau = ergänzender Bühnenton.
+ * Offizielle Designvorgaben haben Vorrang – dann nur hier ändern. */
+:root {
+  --cd-petrol: #1A96A0;
+  --cd-gold: #FFBD59;
+  --cd-weiss: #FFFFFF;
+  --cd-nachtblau: #0C1530;
+
+  /* abgeleitete Helligkeitsstufen derselben Farbtöne (keine neuen Farben) */
+  --cd-nachtblau-tief: #070d1f;
+  --cd-nachtblau-hell: #14214a;
+  --cd-flaeche: #131d3b;
+  --cd-flaeche-2: #1a2649;
+  --cd-rand: #2a3862;
+  --cd-petrol-hell: #8fdde2;
+  --cd-petrol-flaeche: #163f4c;
+  --cd-gold-flaeche: #2c2816;
+
+  /* Rot nur für Stopp und Warnungen */
+  --warn-rot: #e0565e;
+  --warn-rot-flaeche: #4a1820;
+  --warn-rot-rand: #9a3038;
+}
