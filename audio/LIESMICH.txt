@@ -1,0 +1,2 @@
+Sprachclips SMARTy (S01-S31) und KI (K01-K03), Dateinamen siehe MEDIENMANIFEST.md, z. B. 01_S01.mp3.
+Keine Sprachsynthese. Ersatzaufnahmen in audio/reserve/ (werden nicht geladen).

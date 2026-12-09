@@ -1,222 +1,1017 @@
 {
  "titel": "START IT SMART – Aus einem Funken entsteht Zukunft",
+ "quelle": "unterlagen/01_Drehbuch.pdf (Bühnenfassung, wörtlich übernommen) und unterlagen/04_Cues.json",
+ "erzeugt_mit": "werkzeuge/ablauf_erzeugen.py – danach werkzeuge/ablauf_pruefen.py",
+ "hinweis": "Texte nicht von Hand ändern. Impulse dürfen verschoben werden; anschließend ablauf_pruefen.py ausführen.",
+ "szenen": [
+  {
+   "nr": 1,
+   "titel": "Zeit zum Leben",
+   "hinweis": "Ziel 2:15. Einzelner goldener Funke. Du beginnst allein; Hocker bereit."
+  },
+  {
+   "nr": 2,
+   "titel": "Zwischen Faszination und Unbehagen",
+   "hinweis": "Ziel 2:15. Ruhige Leinwand; SMARTy zugewandt."
+  },
+  {
+   "nr": 3,
+   "titel": "Welche Zukunft wünschen wir uns?",
+   "hinweis": "Ziel 1:30. Zukunftsfilm auf separaten manuellen Impuls."
+  },
+  {
+   "nr": 4,
+   "titel": "Den Funken früh entfachen",
+   "hinweis": "Ziel 2:00. Funkenmotiv."
+  },
+  {
+   "nr": 5,
+   "titel": "Was in den Kindern entsteht",
+   "hinweis": "Ziel 2:15. Authentische Projektaufnahmen, keine Live-Demonstration."
+  },
+  {
+   "nr": 6,
+   "titel": "Neugier kennt kein Alter",
+   "hinweis": "Gekürzte Fassung, Ziel 1:15–1:30. Bildungsaufnahmen gehen in das Funkenmotiv über."
+  },
+  {
+   "nr": 7,
+   "titel": "Aus einem Funken entsteht Zukunft",
+   "hinweis": "Ziel 1:45. Dezente Musik; SMARTy zugewandt."
+  }
+ ],
  "eintraege": [
   {
-   "id": "S01",
+   "id": "B1-1",
+   "art": "bild",
+   "bild": "funke",
+   "titel": "Titel und Logo ausblenden – der Funke steht allein",
+   "stichwort": "Bevor du zu sprechen beginnst.",
+   "szene": 1,
+   "anker": {
+    "wo": "vor",
+    "art": "mensch",
+    "wert": "Liebe Gäste,"
+   },
+   "taste": {
+    "szene": 1,
+    "buchstabe": "A"
+   }
+  },
+  {
+   "art": "mensch",
+   "szene": 1,
+   "text": "Liebe Gäste, seit Jahrhunderten entwickeln wir Menschen Technologien, um uns das Leben zu erleichtern. Maschinen nehmen uns körperliche Arbeit ab. Computer unterstützen uns bei komplexen Aufgaben. Und künstliche Intelligenzen erledigen heute innerhalb weniger Sekunden Dinge, für die wir früher Stunden gebraucht haben. Eigentlich müssten wir inzwischen unglaublich viel Zeit haben. Aber wenn ich mir meinen eigenen Alltag so anschaue … habe ich manchmal das Gefühl, dass genau das Gegenteil passiert. Ich glaube, darüber würde ich mich heute gerne mit jemandem unterhalten, der die Dinge ein bisschen anders betrachtet. SMARTy? Kommst du mal zu mir?"
+  },
+  {
+   "art": "regie",
+   "szene": 1,
+   "text": "SMARTy läuft auf die Bühne."
+  },
+  {
    "art": "sprache",
+   "id": "S01",
+   "szene": 1,
    "sprecher": "SMARTy",
    "text": "Da bin ich schon! Ich dachte, du wolltest heute mal ohne mich auskommen.",
-   "datei": "audio/01_S01.mp3"
+   "datei": "audio/01_S01.mp3",
+   "taste": {
+    "szene": 1,
+    "buchstabe": "B"
+   },
+   "regie_davor": "SMARTy läuft auf die Bühne.",
+   "stichwort": "SMARTy? Kommst du mal zu mir?",
+   "stichwort_von": "mensch"
   },
   {
-   "id": "S02",
+   "art": "mensch",
+   "szene": 1,
+   "text": "Das hatte ich eigentlich vor. Aber irgendwie fehlt mir dann doch etwas."
+  },
+  {
    "art": "sprache",
+   "id": "S02",
+   "szene": 1,
    "sprecher": "SMARTy",
    "text": "Meine technische Kompetenz?",
-   "datei": "audio/01_S02.mp3"
+   "datei": "audio/01_S02.mp3",
+   "taste": {
+    "szene": 1,
+    "buchstabe": "C"
+   },
+   "stichwort": "Aber irgendwie fehlt mir dann doch etwas.",
+   "stichwort_von": "mensch"
   },
   {
-   "id": "S03",
+   "art": "mensch",
+   "szene": 1,
+   "text": "Nein, SMARTy. Deine Gesellschaft."
+  },
+  {
+   "art": "regie",
+   "szene": 1,
+   "text": "Du setzt dich. SMARTy nimmt neben dir seine Ruheposition ein."
+  },
+  {
    "art": "sprache",
+   "id": "S03",
+   "szene": 1,
    "sprecher": "SMARTy",
    "text": "Na gut. Dann bleibe ich ein bisschen bei dir.",
-   "datei": "audio/01_S03.mp3"
+   "datei": "audio/01_S03.mp3",
+   "taste": {
+    "szene": 1,
+    "buchstabe": "D"
+   },
+   "regie_davor": "Du setzt dich. SMARTy nimmt neben dir seine Ruheposition ein.",
+   "stichwort": "Nein, SMARTy. Deine Gesellschaft.",
+   "stichwort_von": "mensch"
   },
   {
-   "id": "S04",
+   "art": "mensch",
+   "szene": 1,
+   "text": "Für diejenigen, die SMARTy noch nicht kennen: Wir sind inzwischen viel gemeinsam unterwegs, vor allem, um Kinder für Wissenschaft und Technik zu begeistern. Sag mal, SMARTy. Warum haben wir Menschen eigentlich immer weniger Zeit, obwohl uns die Technik immer mehr Arbeit abnimmt?"
+  },
+  {
    "art": "sprache",
+   "id": "S04",
+   "szene": 1,
    "sprecher": "SMARTy",
    "text": "Ihr entwickelt Technologien, um Zeit zu sparen. Und dann nutzt ihr die gewonnene Zeit, um noch mehr Aufgaben zu erledigen.",
-   "datei": "audio/01_S04.mp3"
+   "datei": "audio/01_S04.mp3",
+   "taste": {
+    "szene": 1,
+    "buchstabe": "E"
+   },
+   "stichwort": "Warum haben wir Menschen eigentlich immer weniger Zeit, obwohl uns die Technik immer mehr Arbeit abnimmt?",
+   "stichwort_von": "mensch"
   },
   {
-   "id": "S05",
+   "art": "mensch",
+   "szene": 1,
+   "text": "Stimmt. Was früher eine Stunde gedauert hat, schaffen wir heute vielleicht in zehn Minuten."
+  },
+  {
    "art": "sprache",
+   "id": "S05",
+   "szene": 1,
    "sprecher": "SMARTy",
    "text": "Super! Dann schaffst du jetzt sechs Aufgaben in einer Stunde.",
-   "datei": "audio/01_S05.mp3"
+   "datei": "audio/01_S05.mp3",
+   "taste": {
+    "szene": 1,
+    "buchstabe": "F"
+   },
+   "stichwort": "Was früher eine Stunde gedauert hat, schaffen wir heute vielleicht in zehn Minuten.",
+   "stichwort_von": "mensch"
   },
   {
-   "id": "S06",
+   "art": "mensch",
+   "szene": 1,
+   "text": "Oder ich hätte fünfzig Minuten mehr Zeit für meine Familie, meine Freunde oder einfach mal für mich."
+  },
+  {
    "art": "sprache",
+   "id": "S06",
+   "szene": 1,
    "sprecher": "SMARTy",
    "text": "Oder für einen Spaziergang mit mir.",
-   "datei": "audio/01_S06.mp3"
+   "datei": "audio/01_S06.mp3",
+   "taste": {
+    "szene": 1,
+    "buchstabe": "G"
+   },
+   "stichwort": "Oder ich hätte fünfzig Minuten mehr Zeit für meine Familie, meine Freunde oder einfach mal für mich.",
+   "stichwort_von": "mensch"
   },
   {
-   "id": "S07",
+   "art": "mensch",
+   "szene": 1,
+   "text": "Natürlich. Oder für einen Spaziergang mit dir. Vielleicht sollten wir uns tatsächlich häufiger fragen, was Fortschritt für uns eigentlich bedeutet. Ist es die Menge an Dingen, die wir erledigen? Oder die Qualität des Lebens, das wir führen?"
+  },
+  {
+   "art": "mensch",
+   "szene": 2,
+   "text": "Weißt du, SMARTy, für mich ist es inzwischen ganz selbstverständlich, dass du neben mir sitzt. Aber vielleicht geht es manchen Menschen hier im Raum ganz anders."
+  },
+  {
    "art": "sprache",
+   "id": "S07",
+   "szene": 2,
    "sprecher": "SMARTy",
    "text": "Wie meinst du das?",
-   "datei": "audio/02_S07.mp3"
+   "datei": "audio/02_S07.mp3",
+   "taste": {
+    "szene": 2,
+    "buchstabe": "A"
+   },
+   "stichwort": "Aber vielleicht geht es manchen Menschen hier im Raum ganz anders.",
+   "stichwort_von": "mensch"
   },
   {
-   "id": "S08",
+   "art": "mensch",
+   "szene": 2,
+   "text": "Manche finden dich faszinierend. Andere haben vielleicht ein ungutes Gefühl, wenn sie dich sehen. Und manche fragen sich, ob es überhaupt richtig ist, Maschinen zu entwickeln, die sich wie Lebewesen bewegen, mit uns sprechen und uns immer ähnlicher werden."
+  },
+  {
    "art": "sprache",
+   "id": "S08",
+   "szene": 2,
    "sprecher": "SMARTy",
    "text": "Kannst du das verstehen?",
-   "datei": "audio/02_S08.mp3"
+   "datei": "audio/02_S08.mp3",
+   "taste": {
+    "szene": 2,
+    "buchstabe": "B"
+   },
+   "stichwort": "Und manche fragen sich, ob es überhaupt richtig ist, Maschinen zu entwickeln, die sich wie Lebewesen bewegen, mit uns sprechen und uns immer ähnlicher werden.",
+   "stichwort_von": "mensch"
   },
   {
-   "id": "S09",
+   "art": "mensch",
+   "szene": 2,
+   "text": "Ja, natürlich. Auch ich frage mich manchmal, wohin uns all diese Entwicklungen führen. Wer entscheidet, wofür solche Technologien eingesetzt werden? Was passiert mit unserer Privatsphäre? Und wo sollten wir bewusst Grenzen setzen? Nur weil etwas technisch möglich ist, bedeutet das noch lange nicht, dass wir es auch tun sollten."
+  },
+  {
    "art": "sprache",
+   "id": "S09",
+   "szene": 2,
    "sprecher": "SMARTy",
    "text": "Aber du arbeitest trotzdem gerne mit mir zusammen.",
-   "datei": "audio/02_S09.mp3"
+   "datei": "audio/02_S09.mp3",
+   "taste": {
+    "szene": 2,
+    "buchstabe": "C"
+   },
+   "stichwort": "Nur weil etwas technisch möglich ist, bedeutet das noch lange nicht, dass wir es auch tun sollten.",
+   "stichwort_von": "mensch"
   },
   {
-   "id": "S10",
+   "art": "mensch",
+   "szene": 2,
+   "text": "Ja. Das eine schließt das andere nicht aus. Du kannst mich unterstützen. Aber du kannst mir nicht die Verantwortung für meine Entscheidungen abnehmen. Und so vertraut du mir inzwischen bist: Du empfindest unsere gemeinsamen Erlebnisse nicht so, wie ich sie empfinde."
+  },
+  {
    "art": "sprache",
+   "id": "S10",
+   "szene": 2,
    "sprecher": "SMARTy",
    "text": "Dann muss ich wohl auch gar kein Mensch werden.",
-   "datei": "audio/02_S10.mp3"
+   "datei": "audio/02_S10.mp3",
+   "taste": {
+    "szene": 2,
+    "buchstabe": "D"
+   },
+   "stichwort": "Und so vertraut du mir inzwischen bist: Du empfindest unsere gemeinsamen Erlebnisse nicht so, wie ich sie empfinde.",
+   "stichwort_von": "mensch"
   },
   {
-   "id": "S11",
+   "art": "mensch",
+   "szene": 2,
+   "text": "Nein, SMARTy. Du darfst einfach SMARTy bleiben."
+  },
+  {
+   "art": "regie",
+   "szene": 2,
+   "text": "Kurze Pause."
+  },
+  {
    "art": "sprache",
+   "id": "S11",
+   "szene": 2,
    "sprecher": "SMARTy",
    "text": "Wollen wir dazu noch unsere KI fragen?",
-   "datei": "audio/02_S11.mp3"
+   "datei": "audio/02_S11.mp3",
+   "taste": {
+    "szene": 2,
+    "buchstabe": "E"
+   },
+   "regie_davor": "Kurze Pause.",
+   "stichwort": "Du darfst einfach SMARTy bleiben.",
+   "stichwort_von": "mensch"
   },
   {
-   "id": "S12",
+   "art": "mensch",
+   "szene": 2,
+   "text": "Gerne."
+  },
+  {
+   "art": "regie",
+   "szene": 2,
+   "text": "KI-Lichtstruktur erscheint mit K01."
+  },
+  {
    "art": "sprache",
+   "id": "K01",
+   "szene": 2,
+   "sprecher": "KI",
+   "text": "Technologische Systeme können menschliches Verhalten nachbilden. Daraus lässt sich jedoch nicht auf menschliches Empfinden oder moralisches Urteilsvermögen schließen. Die Verantwortung für ihren Einsatz und die Folgen ihrer Anwendung muss beim Menschen bleiben.",
+   "datei": "audio/02_K01.mp3",
+   "taste": {
+    "szene": 2,
+    "buchstabe": "F"
+   },
+   "regie_davor": "KI-Lichtstruktur erscheint mit K01.",
+   "stichwort": "Gerne.",
+   "stichwort_von": "mensch"
+  },
+  {
+   "art": "regie",
+   "szene": 2,
+   "text": "Zurück zum Funken."
+  },
+  {
+   "art": "mensch",
+   "szene": 2,
+   "text": "Vielleicht müssen wir uns gar nicht zwischen Begeisterung und Ablehnung entscheiden. Wir dürfen neugierig sein und gleichzeitig kritisch bleiben. Und niemand muss Technik mögen, um sich mit ihr auseinanderzusetzen."
+  },
+  {
+   "art": "sprache",
+   "id": "S12",
+   "szene": 2,
    "sprecher": "SMARTy",
    "text": "Man kann also gemeinsam etwas entdecken, ohne gleich alles gut finden zu müssen?",
-   "datei": "audio/02_S12.mp3"
+   "datei": "audio/02_S12.mp3",
+   "taste": {
+    "szene": 2,
+    "buchstabe": "G"
+   },
+   "stichwort": "Und niemand muss Technik mögen, um sich mit ihr auseinanderzusetzen.",
+   "stichwort_von": "mensch"
   },
   {
-   "id": "S13",
+   "art": "mensch",
+   "szene": 2,
+   "text": "Ganz genau. Vielleicht beginnt Annäherung gerade damit, dass wir bereit sind, einander zuzuhören und uns mit dem auseinanderzusetzen, was uns zunächst fremd erscheint."
+  },
+  {
    "art": "sprache",
+   "id": "S13",
+   "szene": 3,
    "sprecher": "SMARTy",
    "text": "Sag mal, wenn du dir eine Zukunft wünschen könntest, in der Menschen und Technik sinnvoll zusammenarbeiten – wie würde die aussehen?",
-   "datei": "audio/03_S13.mp3"
+   "datei": "audio/03_S13.mp3",
+   "taste": {
+    "szene": 3,
+    "buchstabe": "A"
+   },
+   "stichwort": "Vielleicht beginnt Annäherung gerade damit, dass wir bereit sind, einander zuzuhören und uns mit dem auseinanderzusetzen, was uns zunächst fremd erscheint.",
+   "stichwort_von": "mensch"
   },
   {
-   "id": "S14",
+   "art": "mensch",
+   "szene": 3,
+   "text": "Ich würde mir eine Zukunft wünschen, in der Technologie nicht nur unsere Leistungsfähigkeit steigert, sondern unser Leben tatsächlich verbessert."
+  },
+  {
    "art": "sprache",
+   "id": "S14",
+   "szene": 3,
    "sprecher": "SMARTy",
    "text": "Komm, lass uns gemeinsam mal einen Blick in so eine mögliche Zukunft werfen.",
-   "datei": "audio/03_S14.mp3"
+   "datei": "audio/03_S14.mp3",
+   "taste": {
+    "szene": 3,
+    "buchstabe": "B"
+   },
+   "stichwort": "Ich würde mir eine Zukunft wünschen, in der Technologie nicht nur unsere Leistungsfähigkeit steigert, sondern unser Leben tatsächlich verbessert.",
+   "stichwort_von": "mensch"
   },
   {
-   "id": "S15",
+   "art": "regie",
+   "szene": 3,
+   "text": "Ihr wendet euch der Leinwand zu. Film starten."
+  },
+  {
+   "art": "film",
+   "id": "F01",
+   "szene": 3,
+   "sprecher": "FILMSPRECHER",
+   "text": "Stellen wir uns eine Zukunft vor, in der Technologie nicht nur unsere Arbeit erleichtert, sondern unsere Lebensqualität verbessert. In der künstliche Intelligenz Menschen dabei unterstützt, Krankheiten früher zu erkennen. In der intelligente Systeme älteren Menschen ein selbstbestimmtes Leben erleichtern. In der Maschinen gefährliche Arbeiten übernehmen und uns helfen, unsere natürlichen Ressourcen zu schützen. Eine Zukunft, in der Technologie dem Menschen dient. Doch diese Zukunft entsteht nicht automatisch. Denn Technologie eröffnet Möglichkeiten. Welche davon wir nutzen und welche Grenzen wir setzen, bleibt unsere Verantwortung. Und vielleicht beginnt diese Zukunft viel früher, als wir denken. Mit einer Frage. Einer Idee. Einem kleinen Moment der Neugier. Mit einem Funken.",
+   "datei": "video/03_F01.mp4",
+   "taste": {
+    "szene": 3,
+    "buchstabe": "C"
+   },
+   "regie_davor": "Ihr wendet euch der Leinwand zu. Film starten.",
+   "stichwort": "Direkt nach S14.",
+   "stichwort_von": "einsatz"
+  },
+  {
+   "art": "regie",
+   "szene": 3,
+   "text": "Film endet fließend im goldenen Funken."
+  },
+  {
    "art": "sprache",
+   "id": "S15",
+   "szene": 4,
    "sprecher": "SMARTy",
    "text": "Das wäre doch eine schöne Zukunft. Aber wie kommen wir eigentlich dorthin?",
-   "datei": "audio/04_S15.mp3"
+   "datei": "audio/04_S15.mp3",
+   "taste": {
+    "szene": 4,
+    "buchstabe": "A"
+   },
+   "stichwort": "Direkt nach F01.",
+   "stichwort_von": "einsatz"
   },
   {
-   "id": "S16",
+   "art": "mensch",
+   "szene": 4,
+   "text": "Weißt du, SMARTy, manchmal frage ich mich, wie wir unsere Kinder auf eine Welt vorbereiten sollen, die wir selbst noch nicht vollständig verstehen."
+  },
+  {
    "art": "sprache",
+   "id": "S16",
+   "szene": 4,
    "sprecher": "SMARTy",
    "text": "Haben deine Eltern eigentlich gewusst, wie deine Welt heute aussehen würde?",
-   "datei": "audio/04_S16.mp3"
+   "datei": "audio/04_S16.mp3",
+   "taste": {
+    "szene": 4,
+    "buchstabe": "B"
+   },
+   "stichwort": "Weißt du, SMARTy, manchmal frage ich mich, wie wir unsere Kinder auf eine Welt vorbereiten sollen, die wir selbst noch nicht vollständig verstehen.",
+   "stichwort_von": "mensch"
   },
   {
-   "id": "S17",
+   "art": "mensch",
+   "szene": 4,
+   "text": "Nein. Ganz sicher nicht."
+  },
+  {
    "art": "sprache",
+   "id": "S17",
+   "szene": 4,
    "sprecher": "SMARTy",
    "text": "Aber sie haben dir doch trotzdem Dinge mitgegeben, die dir heute helfen.",
-   "datei": "audio/04_S17.mp3"
+   "datei": "audio/04_S17.mp3",
+   "taste": {
+    "szene": 4,
+    "buchstabe": "C"
+   },
+   "stichwort": "Nein. Ganz sicher nicht.",
+   "stichwort_von": "mensch"
   },
   {
-   "id": "S18",
+   "art": "mensch",
+   "szene": 4,
+   "text": "Ja. Neugier. Vertrauen. Den Mut, etwas auszuprobieren. Und die Bereitschaft, immer wieder etwas Neues zu lernen. Vielleicht ist genau das der entscheidende Punkt."
+  },
+  {
    "art": "sprache",
+   "id": "K02",
+   "szene": 4,
+   "sprecher": "KI",
+   "text": "Zukunftskompetenz bedeutet nicht, bereits heute alle Antworten auf die Fragen von morgen zu kennen. Sie bedeutet auch, handlungsfähig zu bleiben, wenn diese Antworten noch nicht existieren.",
+   "datei": "audio/04_K02.mp3",
+   "taste": {
+    "szene": 4,
+    "buchstabe": "D"
+   },
+   "stichwort": "Vielleicht ist genau das der entscheidende Punkt.",
+   "stichwort_von": "mensch"
+  },
+  {
+   "art": "mensch",
+   "szene": 4,
+   "text": "Deshalb glaube ich, dass wir diesen Funken möglichst früh entfachen müssen. Nicht, weil jedes Kind später Programmierer, Ingenieur oder Informatiker werden soll. Sondern weil Technologie nahezu alle Lebensbereiche berührt. Wir müssen unsere Kinder für Risiken sensibilisieren, ihnen aber gleichzeitig den Mut geben, Möglichkeiten zu entdecken. Denn wir dürfen Bildung nicht darauf reduzieren, Menschen an die Anforderungen einer immer schnelleren Arbeitswelt anzupassen. Bildung sollte Menschen auch dazu befähigen, diese Arbeitswelt und unsere Gesellschaft selbst zu verändern."
+  },
+  {
+   "art": "sprache",
+   "id": "S18",
+   "szene": 4,
    "sprecher": "SMARTy",
    "text": "Ihr wollt also nicht nur, dass eure Kinder später in dieser Welt zurechtkommen. Ihr wollt, dass sie diese Welt mitgestalten können?",
-   "datei": "audio/04_S18.mp3"
+   "datei": "audio/04_S18.mp3",
+   "taste": {
+    "szene": 4,
+    "buchstabe": "E"
+   },
+   "stichwort": "Bildung sollte Menschen auch dazu befähigen, diese Arbeitswelt und unsere Gesellschaft selbst zu verändern.",
+   "stichwort_von": "mensch"
   },
   {
-   "id": "S19",
+   "art": "mensch",
+   "szene": 4,
+   "text": "Ganz genau."
+  },
+  {
    "art": "sprache",
+   "id": "S19",
+   "szene": 4,
    "sprecher": "SMARTy",
    "text": "Ist das nicht eigentlich das, was wir beide die ganze Zeit versuchen?",
-   "datei": "audio/04_S19.mp3"
+   "datei": "audio/04_S19.mp3",
+   "taste": {
+    "szene": 4,
+    "buchstabe": "F"
+   },
+   "stichwort": "Ganz genau.",
+   "stichwort_von": "mensch"
   },
   {
-   "id": "S20",
+   "art": "mensch",
+   "szene": 4,
+   "text": "Ja, SMARTy. Genau das versuchen wir mit START IT SMART."
+  },
+  {
+   "id": "B5-1",
+   "art": "bild",
+   "bild": "bildung",
+   "gruppe": 1,
+   "titel": "Bildungsgruppe 1: Robotik & Programmierung",
+   "stichwort": "Zu Beginn von Szene 05.",
+   "szene": 5,
+   "anker": {
+    "wo": "vor",
+    "art": "mensch",
+    "wert": "Mit START IT SMART möchten wir"
+   },
+   "taste": {
+    "szene": 5,
+    "buchstabe": "A"
+   }
+  },
+  {
+   "art": "mensch",
+   "szene": 5,
+   "text": "Mit START IT SMART möchten wir Kindern Räume eröffnen, in denen sie entdecken, experimentieren und eigene Ideen entwickeln können. Durch Robotik, Programmierung, digitale Konstruktion, interaktive MINT-Shows und die Gestaltung eigener Zukunftswelten. Dabei verbinden wir moderne Technologien mit Fragen, die unsere Gesellschaft und unsere Zukunft betreffen. Aber weißt du, SMARTy, was mich bei all unseren Projekten am meisten begeistert?"
+  },
+  {
    "art": "sprache",
+   "id": "S20",
+   "szene": 5,
    "sprecher": "SMARTy",
    "text": "Die Technik?",
-   "datei": "audio/05_S20.mp3"
+   "datei": "audio/05_S20.mp3",
+   "taste": {
+    "szene": 5,
+    "buchstabe": "B"
+   },
+   "stichwort": "Aber weißt du, SMARTy, was mich bei all unseren Projekten am meisten begeistert?",
+   "stichwort_von": "mensch"
   },
   {
-   "id": "S21",
+   "art": "mensch",
+   "szene": 5,
+   "text": "Nein. Der Moment, in dem ein Kind plötzlich etwas versteht. Wenn aus einem anfänglichen „Das kann ich nicht“ ein „Schau mal, das habe ich selbst geschafft!“ wird."
+  },
+  {
    "art": "sprache",
+   "id": "S21",
+   "szene": 5,
    "sprecher": "SMARTy",
    "text": "Aber warum sollen Kinder eigentlich noch selbst nach Lösungen suchen, wenn eine künstliche Intelligenz ihnen innerhalb weniger Sekunden eine Antwort geben kann?",
-   "datei": "audio/05_S21.mp3"
+   "datei": "audio/05_S21.mp3",
+   "taste": {
+    "szene": 5,
+    "buchstabe": "C"
+   },
+   "stichwort": "Wenn aus einem anfänglichen „Das kann ich nicht“ ein „Schau mal, das habe ich selbst geschafft!“ wird.",
+   "stichwort_von": "mensch"
   },
   {
-   "id": "S22",
+   "id": "B5-2",
+   "art": "bild",
+   "bild": "bildung",
+   "gruppe": 2,
+   "titel": "Bildungsgruppe 2: Konstruktion",
+   "szene": 5,
+   "anker": {
+    "wo": "nach",
+    "art": "sprache",
+    "wert": "S21"
+   },
+   "taste": {
+    "szene": 5,
+    "buchstabe": "D"
+   },
+   "stichwort": "Direkt nach S21.",
+   "stichwort_von": "einsatz"
+  },
+  {
+   "art": "mensch",
+   "szene": 5,
+   "text": "Weil es einen Unterschied gibt zwischen einer Lösung, die ich erhalte, und einer Lösung, die ich verstehe."
+  },
+  {
    "art": "sprache",
+   "id": "S22",
+   "szene": 5,
    "sprecher": "SMARTy",
    "text": "Aber die KI wäre doch schneller.",
-   "datei": "audio/05_S22.mp3"
+   "datei": "audio/05_S22.mp3",
+   "taste": {
+    "szene": 5,
+    "buchstabe": "E"
+   },
+   "stichwort": "Weil es einen Unterschied gibt zwischen einer Lösung, die ich erhalte, und einer Lösung, die ich verstehe.",
+   "stichwort_von": "mensch"
   },
   {
-   "id": "S23",
+   "id": "B5-3",
+   "art": "bild",
+   "bild": "bildung",
+   "gruppe": 3,
+   "titel": "Bildungsgruppe 3: MINT-Shows & Zukunftswelten",
+   "szene": 5,
+   "anker": {
+    "wo": "nach",
+    "art": "sprache",
+    "wert": "S22"
+   },
+   "taste": {
+    "szene": 5,
+    "buchstabe": "F"
+   },
+   "stichwort": "Direkt nach S22.",
+   "stichwort_von": "einsatz"
+  },
+  {
+   "art": "mensch",
+   "szene": 5,
+   "text": "Beim Lernen ist Geschwindigkeit nicht immer das Ziel. Manchmal sind gerade die Umwege wichtig. Die Fehler. Das gemeinsame Nachdenken. Denn dabei lernen Kinder nicht nur etwas über Technik. Sie lernen auch etwas über sich selbst."
+  },
+  {
    "art": "sprache",
+   "id": "K03",
+   "szene": 5,
+   "sprecher": "KI",
+   "text": "Diese Erfahrung wird als Selbstwirksamkeit bezeichnet. Wer erlebt, dass das eigene Handeln etwas bewirken kann, entwickelt Vertrauen in die eigenen Fähigkeiten.",
+   "datei": "audio/05_K03.mp3",
+   "taste": {
+    "szene": 5,
+    "buchstabe": "G"
+   },
+   "stichwort": "Sie lernen auch etwas über sich selbst.",
+   "stichwort_von": "mensch"
+  },
+  {
+   "id": "B5-4",
+   "art": "bild",
+   "bild": "bildung",
+   "gruppe": 4,
+   "titel": "Bildungsgruppe 4: Selbstwirksamkeit",
+   "szene": 5,
+   "anker": {
+    "wo": "nach",
+    "art": "sprache",
+    "wert": "K03"
+   },
+   "taste": {
+    "szene": 5,
+    "buchstabe": "H"
+   },
+   "stichwort": "Direkt nach K03.",
+   "stichwort_von": "einsatz"
+  },
+  {
+   "art": "sprache",
+   "id": "S23",
+   "szene": 5,
    "sprecher": "SMARTy",
    "text": "Dann ist das Wichtigste in eurem Makerspace vielleicht gar nicht das, was die Kinder dort herstellen.",
-   "datei": "audio/05_S23.mp3"
+   "datei": "audio/05_S23.mp3",
+   "taste": {
+    "szene": 5,
+    "buchstabe": "I"
+   },
+   "stichwort": "Direkt nach K03.",
+   "stichwort_von": "einsatz"
   },
   {
-   "id": "S24",
+   "art": "mensch",
+   "szene": 5,
+   "text": "Sondern das, was dabei in ihnen entsteht."
+  },
+  {
+   "art": "regie",
+   "szene": 5,
+   "text": "Kurze Pause."
+  },
+  {
+   "art": "mensch",
+   "szene": 5,
+   "text": "Wir möchten aus Kindern keine besseren Maschinen machen. Wir möchten ihnen helfen, selbstbestimmte Menschen zu werden, die Technologie verstehen, hinterfragen und verantwortungsvoll nutzen können."
+  },
+  {
    "art": "sprache",
+   "id": "S24",
+   "szene": 5,
    "sprecher": "SMARTy",
    "text": "Und dabei darf ich euch helfen?",
-   "datei": "audio/05_S24.mp3"
+   "datei": "audio/05_S24.mp3",
+   "taste": {
+    "szene": 5,
+    "buchstabe": "J"
+   },
+   "stichwort": "Wir möchten ihnen helfen, selbstbestimmte Menschen zu werden, die Technologie verstehen, hinterfragen und verantwortungsvoll nutzen können.",
+   "stichwort_von": "mensch"
   },
   {
-   "id": "S25",
+   "art": "mensch",
+   "szene": 5,
+   "text": "Natürlich, SMARTy. Genau deshalb sind wir doch gemeinsam unterwegs."
+  },
+  {
+   "id": "B6-1",
+   "art": "bild",
+   "bild": "funke",
+   "titel": "Bildungsaufnahmen gehen in den Funken über",
+   "stichwort": "Zu Beginn von Szene 06.",
+   "szene": 6,
+   "anker": {
+    "wo": "vor",
+    "art": "sprache",
+    "wert": "S25"
+   },
+   "taste": {
+    "szene": 6,
+    "buchstabe": "A"
+   }
+  },
+  {
    "art": "sprache",
+   "id": "S25",
+   "szene": 6,
    "sprecher": "SMARTy",
    "text": "Sag mal, warum sprechen wir eigentlich die ganze Zeit nur über Kinder? Wenn ich mir euch Erwachsene so anschaue, könntet ihr doch bestimmt auch noch einiges entdecken.",
-   "datei": "audio/06_S25.mp3"
+   "datei": "audio/06_S25.mp3",
+   "taste": {
+    "szene": 6,
+    "buchstabe": "B"
+   },
+   "stichwort": "Genau deshalb sind wir doch gemeinsam unterwegs.",
+   "stichwort_von": "mensch"
   },
   {
-   "id": "S26",
+   "art": "mensch",
+   "szene": 6,
+   "text": "Da hast du vermutlich recht. Auch wir Erwachsenen brauchen Orte, an denen wir Neues entdecken, Fragen stellen und voneinander lernen können."
+  },
+  {
    "art": "sprache",
+   "id": "S26",
+   "szene": 6,
    "sprecher": "SMARTy",
    "text": "Gibt es für menschliche Neugier eigentlich ein Ablaufdatum?",
-   "datei": "audio/06_S26.mp3"
+   "datei": "audio/06_S26.mp3",
+   "taste": {
+    "szene": 6,
+    "buchstabe": "C"
+   },
+   "stichwort": "Auch wir Erwachsenen brauchen Orte, an denen wir Neues entdecken, Fragen stellen und voneinander lernen können.",
+   "stichwort_von": "mensch"
   },
   {
-   "id": "S27",
+   "art": "mensch",
+   "szene": 6,
+   "text": "Nein, SMARTy. Zum Glück nicht."
+  },
+  {
+   "art": "regie",
+   "szene": 6,
+   "text": "Du wendest dich dem Publikum zu."
+  },
+  {
+   "art": "mensch",
+   "szene": 6,
+   "text": "Und genau darin sehe ich eine große Chance unserer Zukunftsakademie Nordsachsen. Hier ist bereits ein Ort entstanden, an dem Bildung über den klassischen Schulalltag hinausgeht. Ein Ort, den wir gemeinsam weiterentwickeln können."
+  },
+  {
+   "art": "regie",
+   "szene": 6,
+   "text": "Weitere goldene Lichtpunkte verbinden sich."
+  },
+  {
+   "id": "B6-2",
+   "art": "bild",
+   "bild": "netz",
+   "titel": "Netzwerk wächst: goldene und petrolfarbene Lichtpunkte verbinden sich",
+   "stichwort": "Ein Ort, den wir gemeinsam weiterentwickeln können.",
+   "szene": 6,
+   "anker": {
+    "wo": "nach",
+    "art": "regie",
+    "wert": "Weitere goldene Lichtpunkte verbinden sich."
+   },
+   "taste": {
+    "szene": 6,
+    "buchstabe": "D"
+   },
+   "regie_davor": "Weitere goldene Lichtpunkte verbinden sich."
+  },
+  {
+   "art": "mensch",
+   "szene": 6,
+   "text": "Stellen wir uns vor, was entstehen könnte, wenn wir die Erfahrungen, das Wissen und die Ideen der Menschen unserer Region zusammenbringen. Wenn Schulen, Wissenschaft, Wirtschaft und gesellschaftliche Initiativen gemeinsam neue Bildungsangebote entwickeln und wir moderne Technologien nutzen, um Wissen über Generationen hinweg zugänglich zu machen."
+  },
+  {
    "art": "sprache",
+   "id": "S27",
+   "szene": 6,
    "sprecher": "SMARTy",
    "text": "Eine Art großer Makerspace für die ganze Gesellschaft?",
-   "datei": "audio/06_S27.mp3"
+   "datei": "audio/06_S27.mp3",
+   "taste": {
+    "szene": 6,
+    "buchstabe": "E"
+   },
+   "stichwort": "Wenn Schulen, Wissenschaft, Wirtschaft und gesellschaftliche Initiativen gemeinsam neue Bildungsangebote entwickeln und wir moderne Technologien nutzen, um Wissen über Generationen hinweg zugänglich zu machen.",
+   "stichwort_von": "mensch"
   },
   {
-   "id": "S28",
+   "art": "mensch",
+   "szene": 6,
+   "text": "Im übertragenen Sinne vielleicht schon. Ein Ort, an dem wir nicht nur Dinge herstellen, sondern gemeinsam Möglichkeiten schaffen. Und wir möchten mit START IT SMART unseren Teil dazu beitragen."
+  },
+  {
+   "art": "regie",
+   "szene": 6,
+   "text": "Kurze Pause. Du wendest dich wieder SMARTy zu. K04 entfällt."
+  },
+  {
+   "id": "M7-1",
+   "art": "musik",
+   "aktion": "an",
+   "datei": "musik/07_musik.mp3",
+   "titel": "Dezente Musik einblenden",
+   "stichwort": "Zu Beginn von Szene 07.",
+   "szene": 7,
+   "anker": {
+    "wo": "vor",
+    "art": "mensch",
+    "wert": "Weißt du, SMARTy, manchmal frage ich mich, was"
+   },
+   "taste": {
+    "szene": 7,
+    "buchstabe": "A"
+   }
+  },
+  {
+   "art": "mensch",
+   "szene": 7,
+   "text": "Weißt du, SMARTy, manchmal frage ich mich, was von all dem, was wir heute mit unseren Kindern machen, später einmal übrig bleiben wird. Die Roboter werden andere sein. Die Computer werden andere sein. Vielleicht werden viele der Technologien, die wir ihnen heute zeigen, irgendwann gar nicht mehr existieren."
+  },
+  {
    "art": "sprache",
+   "id": "S28",
+   "szene": 7,
    "sprecher": "SMARTy",
    "text": "Aber vielleicht erinnern sie sich daran, wie es sich angefühlt hat, zum ersten Mal selbst etwas zum Funktionieren zu bringen.",
-   "datei": "audio/07_S28.mp3"
+   "datei": "audio/07_S28.mp3",
+   "taste": {
+    "szene": 7,
+    "buchstabe": "B"
+   },
+   "stichwort": "Vielleicht werden viele der Technologien, die wir ihnen heute zeigen, irgendwann gar nicht mehr existieren.",
+   "stichwort_von": "mensch"
   },
   {
-   "id": "S29",
+   "art": "mensch",
+   "szene": 7,
+   "text": "Oder daran, dass sie eine eigene Idee hatten. Dass sie etwas ausprobiert haben, obwohl sie zunächst dachten, sie könnten es nicht."
+  },
+  {
    "art": "sprache",
+   "id": "S29",
+   "szene": 7,
    "sprecher": "SMARTy",
    "text": "Und dass jemand da war, der ihnen zugetraut hat, es zu schaffen.",
-   "datei": "audio/07_S29.mp3"
+   "datei": "audio/07_S29.mp3",
+   "taste": {
+    "szene": 7,
+    "buchstabe": "C"
+   },
+   "stichwort": "Dass sie etwas ausprobiert haben, obwohl sie zunächst dachten, sie könnten es nicht.",
+   "stichwort_von": "mensch"
   },
   {
-   "id": "S30",
+   "art": "regie",
+   "szene": 7,
+   "text": "Bewusste Pause. Blick zu SMARTy."
+  },
+  {
+   "art": "mensch",
+   "szene": 7,
+   "text": "Ja. Vielleicht ist genau das der Funke, den wir in ihnen entfachen möchten."
+  },
+  {
+   "art": "regie",
+   "szene": 7,
+   "text": "Zum Publikum."
+  },
+  {
+   "art": "mensch",
+   "szene": 7,
+   "text": "Wir können den technologischen Wandel nicht einfach anhalten. Aber wir können mitbestimmen, in welche Richtung er sich entwickelt. Wir müssen unseren Kindern nicht die Antworten auf jede denkbare Zukunft mitgeben. Aber wir können ihnen das Vertrauen geben, dass sie dieser Zukunft nicht machtlos gegenüberstehen."
+  },
+  {
    "art": "sprache",
+   "id": "S30",
+   "szene": 7,
    "sprecher": "SMARTy",
    "text": "Und wenn sie diesen Funken irgendwann an andere weitergeben?",
-   "datei": "audio/07_S30.mp3"
+   "datei": "audio/07_S30.mp3",
+   "taste": {
+    "szene": 7,
+    "buchstabe": "D"
+   },
+   "stichwort": "Aber wir können ihnen das Vertrauen geben, dass sie dieser Zukunft nicht machtlos gegenüberstehen.",
+   "stichwort_von": "mensch"
   },
   {
-   "id": "S31",
+   "art": "mensch",
+   "szene": 7,
+   "text": "Dann kann daraus etwas entstehen, das viel größer ist als unsere ursprüngliche Idee. Und vielleicht ist genau das die besondere Chance unserer Zukunftsakademie. Menschen zusammenzubringen. Neugier zu wecken. Wissen zu teilen. Sich gegenseitig Mut zu machen."
+  },
+  {
    "art": "sprache",
+   "id": "S31",
+   "szene": 7,
    "sprecher": "SMARTy",
    "text": "Dann haben wir beide ja noch einiges vor.",
-   "datei": "audio/07_S31.mp3"
+   "datei": "audio/07_S31.mp3",
+   "taste": {
+    "szene": 7,
+    "buchstabe": "E"
+   },
+   "stichwort": "Sich gegenseitig Mut zu machen.",
+   "stichwort_von": "mensch"
+  },
+  {
+   "art": "mensch",
+   "szene": 7,
+   "text": "Ja, mein Freund. Das haben wir."
+  },
+  {
+   "art": "regie",
+   "szene": 7,
+   "text": "Lächeln, SMARTy zugewandt. Moment der Stille. Blick ins Publikum."
+  },
+  {
+   "art": "mensch",
+   "szene": 7,
+   "text": "Denn aus einem Funken entsteht Zukunft. Vielen Dank."
+  },
+  {
+   "art": "regie",
+   "szene": 7,
+   "text": "Abschlussmotiv: verbundenes Lichtnetz, START IT SMART, Entdecken. Verstehen. Gestalten., Zukunftsakademie Nordsachsen; optional freigegebene Kontaktdaten/QR."
+  },
+  {
+   "id": "B7-1",
+   "art": "bild",
+   "bild": "botschaft",
+   "titel": "Schlussbotschaft „Aus einem Funken entsteht Zukunft.“",
+   "stichwort": "Denn aus einem Funken entsteht Zukunft.",
+   "szene": 7,
+   "anker": {
+    "wo": "nach",
+    "art": "regie",
+    "wert": "Abschlussmotiv:"
+   },
+   "taste": {
+    "szene": 7,
+    "buchstabe": "F"
+   },
+   "regie_davor": "Abschlussmotiv: verbundenes Lichtnetz, START IT SMART, Entdecken. Verstehen. Gestalten., Zukunftsakademie Nordsachsen; optional freigegebene Kontaktdaten/QR."
+  },
+  {
+   "id": "B7-2",
+   "art": "bild",
+   "bild": "absender",
+   "titel": "Absender: Originallogo, Entdecken. Verstehen. Gestalten., Zukunftsakademie Nordsachsen",
+   "stichwort": "Vielen Dank. Wenn die Botschaft einen Moment stand.",
+   "szene": 7,
+   "anker": {
+    "wo": "nach",
+    "art": "bild",
+    "wert": "B7-1"
+   },
+   "taste": {
+    "szene": 7,
+    "buchstabe": "G"
+   }
+  },
+  {
+   "id": "M7-2",
+   "art": "musik",
+   "aktion": "aus",
+   "titel": "Musik langsam ausblenden",
+   "stichwort": "Nach dem Applaus.",
+   "szene": 7,
+   "anker": {
+    "wo": "nach",
+    "art": "bild",
+    "wert": "B7-2"
+   },
+   "taste": {
+    "szene": 7,
+    "buchstabe": "H"
+   }
   }
  ]
 }

@@ -1,0 +1,29 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Leinwand · Aus einem Funken entsteht Zukunft</title>
+<!-- Publikumsansicht 16:9. Keine Bedienelemente, kein Mauszeiger, keine Fehlermeldungen.
+     Gesteuert ausschließlich von der Regie (regie.html) über BroadcastChannel. Filmton kommt aus diesem Fenster. -->
+<link rel="stylesheet" href="gemeinsam/cd.css">
+<link rel="stylesheet" href="leinwand.css">
+</head>
+<body>
+<div id="buehne">
+  <canvas id="grund"></canvas>
+  <div id="bildung"></div>
+  <canvas id="licht"></canvas>
+  <div class="ebene" id="eroeffnung"><div class="titel">Aus einem Funken entsteht Zukunft</div><img src="logos/LogoNeu.png" alt="START IT SMART"></div>
+  <div class="ebene" id="botschaft"><div>Aus einem Funken<br>entsteht Zukunft.</div></div>
+  <div class="ebene" id="absender"><img src="logos/LogoNeu.png" alt="START IT SMART"><div class="claim">Entdecken. Verstehen. Gestalten.</div><div class="ort">Zukunftsakademie Nordsachsen</div></div>
+  <video id="film" playsinline preload="auto"></video>
+  <div id="platzhalter"><b>PLATZHALTER – NUR IM TESTMODUS</b><span></span><small></small></div>
+  <div id="testbild" hidden></div>
+  <div id="dunkel"></div>
+</div>
+<div id="freigabe">Leinwand: einmal hier klicken (Vollbild und Ton)</div>
+<script src="gemeinsam/kanal.js"></script>
+<script src="leinwand.js"></script>
+</body>
+</html>

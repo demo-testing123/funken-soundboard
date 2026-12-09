@@ -1,0 +1,93 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Regie · Aus einem Funken entsteht Zukunft</title>
+<!-- Regiezentrale. Spielt Sprache und Musik (Web Audio). Die Leinwand (leinwand.html) zeigt die Bilder und spielt den Film mit Filmton.
+     Bedienung in der Show: nur „Nächsten Einsatz starten“ (Leertaste). Stopp = Esc, Not-Stopp = Umschalt + Esc. -->
+<link rel="stylesheet" href="gemeinsam/cd.css">
+<link rel="stylesheet" href="regie.css">
+</head>
+<body>
+<header id="kopf">
+  <img class="logo" src="logos/LogoNeu.png" alt="START IT SMART">
+  <span class="modus" id="modus" title="Show oder Test – umschalten in der Vorbereitung">SHOW</span>
+  <nav class="szenen" aria-label="Szenen" id="szenen"></nav>
+  <div class="szeneinfo"><small id="szeneNr">SZENE</small><b id="szeneTitel">Ablauf wird geladen …</b></div>
+  <div class="zstand" id="zstand">LÄDT</div>
+  <button class="uhr" id="uhr" title="Showzeit – Klick startet sie (Zurücksetzen in der Vorbereitung)"><span>Showzeit</span><b id="uhrZeit">--:--</b></button>
+  <div class="stat aus" id="statLeinwand">Leinwand</div>
+  <div class="stat aus" id="statMedien">Medien</div>
+  <button class="knopf-klein" id="knopfVorb">Vorbereitung</button>
+  <button class="knopf-klein" id="knopfHilfe" aria-label="Tastenhilfe">?</button>
+  <button class="notstopp" id="notstopp" title="Umschalt + Esc: aller Ton aus, Leinwand ruhig zum Funken">■ NOT-STOPP</button>
+</header>
+<div id="leiste">
+  <div id="tonsperre" hidden>Ton der Regie ist noch gesperrt – einmal irgendwo in dieses Fenster klicken.</div>
+  <div id="testleiste" hidden>TESTMODUS – fehlende Medien laufen als stumme Simulation (rot gekennzeichnet). Für die Show in der Vorbereitung auf „Show“ stellen.</div>
+  <div id="meldung" hidden></div>
+</div>
+
+<main id="show">
+  <section id="ablauf" aria-label="Ablauf"></section>
+  <aside id="steuer">
+    <div class="karte go" id="go">
+      <div class="ueber"><span id="goUeber">NÄCHSTER EINSATZ</span><span id="goTaste"></span></div>
+      <div class="stich" id="goStich"></div>
+      <div class="grosstext" id="goText"><span></span></div>
+      <div class="info" id="goInfo"></div>
+      <button class="start" id="start" title="Leertaste">▶ Nächsten Einsatz starten <kbd>Leertaste</kbd></button>
+      <div class="danach" id="goDanach"></div>
+    </div>
+    <div class="reihe">
+      <button class="stopp" id="stopp" title="Esc: laufenden Clip oder Film stoppen (wird nicht als gespielt markiert)">■ STOPP <kbd>Esc</kbd></button>
+      <button id="wdh" title="Rücktaste: den zuletzt gestarteten Einsatz wieder markieren (Start dann mit Leertaste)">↺ Wiederholen</button>
+      <button id="weiter" title="Pfeil ↓: den nächsten Einsatz markieren, ohne diesen zu spielen">Überspringen →</button>
+    </div>
+    <div class="karte vorschau">
+      <div class="ueber"><span>LEINWAND (stumm)</span><b id="bestaetigt">nicht verbunden</b></div>
+      <iframe id="vorschau" src="leinwand.html?vorschau=1" title="Leinwandvorschau" tabindex="-1"></iframe>
+      <div class="musik"><span id="musikText">Musik: aus</span><button id="musikAus" hidden title="M: Musik langsam ausblenden (startet nie)">♪ Musik ausblenden <kbd>M</kbd></button></div>
+    </div>
+  </aside>
+</main>
+
+<main id="vorb" aria-label="Vorbereitung">
+  <div class="karte"><h2>Modus</h2>
+    <div class="wahl2" id="modusWahl"><button data-modus="show">Show</button><button data-modus="test" class="test">Test</button></div>
+    <p><b>Show:</b> fehlende Dateien bleiben „fehlt“ und lassen sich nicht starten. Die Leinwand zeigt nie Platzhalter.</p>
+    <p><b>Test</b> (rot gekennzeichnet): fehlende Clips und der Film laufen als stumme Simulation, markiert als „simuliert“, nie als „gespielt“. Nach dem Neustart des Browsers gilt wieder Show.</p></div>
+  <div class="karte"><h2>Leinwand</h2>
+    <p id="lwText">nicht verbunden</p>
+    <div class="knopfreihe"><button class="knopf-klein" id="lwOeffnen">Leinwand-Fenster öffnen</button><button class="knopf-klein" id="lwTestbild">Testbild 10 s</button><button class="knopf-klein" id="lwTontest">Tontest Film</button></div>
+    <p>Fenster auf den Beamer ziehen und einmal hineinklicken: Vollbild und Ton sind dann frei. Danach wieder in die Regie klicken.</p>
+    <h3>Leuchtkraft der Lichtmotive</h3>
+    <div class="wahl4" id="leuchtWahl"><button data-lk="0.8">Dezent</button><button data-lk="1">Beamer</button><button data-lk="1.3">Hell</button><button data-lk="1.6">Sehr hell</button></div>
+    <h3>Bild direkt setzen <span class="leise">(Probe, Notfall)</span></h3>
+    <div class="knopfreihe" id="motivWahl"><button class="knopf-klein" data-motiv="eroeffnung">Eröffnung</button><button class="knopf-klein" data-motiv="funke">Funke</button><button class="knopf-klein" data-motiv="netz">Netzwerk</button><button class="knopf-klein" data-motiv="botschaft">Botschaft</button><button class="knopf-klein" data-motiv="absender">Absender</button></div></div>
+  <div class="karte"><h2>Medienprüfung</h2>
+    <table class="liste" id="medienTabelle"></table>
+    <div class="knopfreihe"><button class="knopf-klein" id="medienDetails">Alle Dateien zeigen</button><button class="knopf-klein" id="neuLaden">Neu laden und prüfen</button></div>
+    <div id="medienListe" hidden></div></div>
+  <div class="karte"><h2>Lautstärken</h2>
+    <div class="regler"><span>Sprache</span><input type="range" min="0" max="150" id="volSprache"><span id="volSpracheW"></span></div>
+    <div class="regler"><span>Film</span><input type="range" min="0" max="100" id="volFilm"><span id="volFilmW"></span></div>
+    <div class="regler"><span>Musik</span><input type="range" min="0" max="100" id="volMusik"><span id="volMusikW"></span></div>
+    <p>Musik wird unter Sprache automatisch abgesenkt (<span id="duckText">−12 dB</span>).</p>
+    <div class="knopfreihe"><button class="knopf-klein" id="tontest">Tontest Regie (1 s Ton)</button></div></div>
+  <div class="karte"><h2>Drehbuchtext</h2>
+    <div class="regler"><span>Schriftgröße</span><input type="range" min="80" max="160" step="5" id="schrift"><span id="schriftW"></span></div>
+    <p class="probe" id="schriftProbe">Weißt du, SMARTy, für mich ist es inzwischen ganz selbstverständlich, dass du neben mir sitzt.</p></div>
+  <div class="karte"><h2>Ablauf</h2>
+    <div class="knopfreihe"><button class="knopf-klein" id="uhrReset">Showzeit zurücksetzen</button><button class="knopf-klein" id="zumAnfang">Zum Anfang (Szene 01)</button><button class="knopf-klein" id="markenReset">Alle Marken zurücksetzen …</button></div>
+    <p>Zurücksetzen fragt immer nach. Nichts davon startet Ton.</p></div>
+  <div class="karte"><h2>Tasten <span class="leise">· endgültige Belegung bei der Erprobung abstimmen</span></h2><div class="tasten" id="tastenliste"></div></div>
+</main>
+
+<div class="karte" id="hilfe"><h2>Tasten</h2><div class="tasten" id="tastenliste2"></div><p class="leise">Tasten wirken nicht in der Vorbereitung und nie in Eingabefeldern (außer Esc).</p></div>
+
+<script src="gemeinsam/kanal.js"></script>
+<script src="regie.js"></script>
+</body>
+</html>

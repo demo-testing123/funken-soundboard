@@ -1,0 +1,61 @@
+@font-face { font-family: "DM Sans"; src: url(gemeinsam/schrift/dm-sans.woff2) format("woff2"); font-weight: 100 1000; }
+html, body { margin: 0; height: 100%; background: var(--cd-nachtblau-tief); overflow: hidden; }
+body { display: grid; place-items: center; font-family: "DM Sans", system-ui, sans-serif; cursor: none; user-select: none; }
+body.einrichten { cursor: default; }
+#buehne { position: relative; width: min(100vw, 177.78vh); height: min(56.25vw, 100vh); overflow: hidden; background: var(--cd-nachtblau); container-type: size; }
+canvas { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
+
+/* Bildungsaufnahmen: großflächig, Originalfarben, langsame Kamerafahrt, ruhige Überblendung */
+#bildung { position: absolute; inset: 0; opacity: 0; background: var(--cd-nachtblau-tief); }
+.dia { position: absolute; inset: 0; overflow: hidden; opacity: 0; transition-property: opacity; transition-timing-function: ease-in-out; }
+.dia.an { opacity: 1; }
+.dia .hg, .dia .vg { position: absolute; inset: 0; width: 100%; height: 100%; transform-origin: var(--ox, 50%) var(--oy, 50%); transition-property: transform; transition-timing-function: linear; }
+.dia .hg { object-fit: cover; filter: blur(3.2cqh) brightness(.42) saturate(.9); transform: scale(1.12); }
+.dia .vg { object-fit: contain; }
+.dia.voll .vg { object-fit: cover; }
+.dia.voll .hg { display: none; }
+.dia.fahrt .vg { transform: scale(var(--zoom, 1.06)); }
+.dia.fahrt .hg { transform: scale(1.18); }
+.dia.platz { display: grid; place-content: center; text-align: center; gap: 2.2cqh; color: var(--cd-weiss);
+  background: repeating-linear-gradient(-45deg, rgba(255,255,255,.025) 0 2cqh, transparent 2cqh 4cqh), var(--cd-nachtblau-tief); }
+.dia.platz b { font-size: 2.8cqh; letter-spacing: .12em; opacity: .75; }
+.dia.platz span { font-size: 5cqh; color: var(--cd-petrol-hell); }
+.dia.platz small { font-size: 2.3cqh; opacity: .65; }
+
+/* Textebenen */
+.ebene { position: absolute; left: 0; right: 0; text-align: center; color: var(--cd-weiss); opacity: 0; pointer-events: none; }
+#eroeffnung { top: 52cqh; }
+#eroeffnung .titel { font-size: 5.4cqh; font-weight: 500; letter-spacing: .035em; text-shadow: 0 0 2.5cqh rgba(7,13,31,.9); }
+#eroeffnung img { display: block; margin: 8cqh auto 0; width: 31cqw; height: auto; }
+#botschaft { top: 50cqh; }
+#botschaft div { font-size: 6.6cqh; font-weight: 700; line-height: 1.22; color: var(--cd-gold); text-shadow: 0 0 3cqh rgba(255,189,89,.3); }
+#absender { top: 41cqh; }
+#absender img { display: block; margin: 0 auto; width: 40cqw; height: auto; }
+#absender .claim { margin-top: 5.5cqh; font-size: 3.8cqh; letter-spacing: .04em; }
+#absender .ort { margin-top: 1.5cqh; font-size: 2.7cqh; letter-spacing: .2em; text-transform: uppercase; opacity: .88; }
+
+/* Film */
+#film { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: contain; background: var(--cd-nachtblau); opacity: 0; pointer-events: none; }
+#platzhalter { position: absolute; inset: 0; display: grid; place-content: center; text-align: center; gap: 2.4cqh; opacity: 0; color: var(--cd-weiss);
+  background: repeating-linear-gradient(-45deg, rgba(255,255,255,.025) 0 2cqh, transparent 2cqh 4cqh), var(--cd-nachtblau-tief); pointer-events: none; }
+#platzhalter b { font-size: 2.8cqh; letter-spacing: .12em; opacity: .75; }
+#platzhalter span { font-size: 5.2cqh; color: var(--cd-petrol-hell); }
+#platzhalter small { font-size: 2.4cqh; opacity: .7; }
+
+/* Testbild (nur aus der Vorbereitung) */
+#testbild { position: absolute; inset: 0; background: var(--cd-nachtblau-tief); color: var(--cd-weiss); }
+#testbild .rahmen { position: absolute; inset: 0; border: .6cqh solid var(--cd-petrol); }
+#testbild .sicher { position: absolute; inset: 5cqh 5cqw; border: .3cqh dashed rgba(255,255,255,.5); }
+#testbild .mitte { position: absolute; left: 50%; top: 50%; width: 22cqh; height: 22cqh; margin: -11cqh 0 0 -11cqh; border-radius: 50%; border: .4cqh solid var(--cd-gold); }
+#testbild .stufen { position: absolute; left: 10cqw; right: 10cqw; bottom: 14cqh; height: 8cqh; display: flex; }
+#testbild .stufen i { flex: 1; }
+#testbild .text { position: absolute; top: 14cqh; left: 0; right: 0; text-align: center; font-size: 4.2cqh; }
+#testbild .text small { display: block; font-size: 2.4cqh; opacity: .75; margin-top: 1cqh; }
+
+#dunkel { position: absolute; inset: 0; background: var(--cd-nachtblau-tief); opacity: 0; pointer-events: none; transition: opacity .6s; }
+body.passiv #dunkel { opacity: 1; }
+
+/* Einmaliger Freigabe-Hinweis vor der Show, dezent unten */
+#freigabe { position: fixed; left: 0; right: 0; bottom: 3vh; text-align: center; font: 500 15px "DM Sans", sans-serif; color: var(--cd-petrol-hell); opacity: .55; pointer-events: none; }
+body:not(.einrichten) #freigabe { display: none; }
+body.vorschau #freigabe { display: none; }
