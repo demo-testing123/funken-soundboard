@@ -34,7 +34,7 @@
     get(k, d) { try { const v = sessionStorage.getItem(SP + k); return v === null ? d : JSON.parse(v); } catch { return d; } },
     set(k, v) { try { sessionStorage.setItem(SP + k, JSON.stringify(v)); } catch { /* privat */ } },
   };
-  const MOTIVNAME = { eroeffnung: 'Eröffnungsbild', funke: 'Funke', bildung: 'Bildung', netz: 'Netzwerk', botschaft: 'Schlussbotschaft', absender: 'Absender' };
+  const MOTIVNAME = { eroeffnung: 'Eröffnungsbild', funke: 'Funke', bildung: 'Bildung', netz: 'Netzwerk', botschaft: 'Schlussbotschaft', absender: 'Abschlussfolie (QR)' };
   const motivName = (s) => (s ? (s.motiv === 'bildung' ? `Bildung Gruppe ${s.gruppe}` : MOTIVNAME[s.motiv] || s.motiv) : '–');
 
   // ------------------------------------------------------------ Zustand
@@ -52,7 +52,7 @@
   let showStart = speicher.get('showStart', null);
   const vol = { sprache: 1, film: 0.9, musik: 0.35 };
   let musik = null;                     // { src, g, sim }
-  let musikStatus = 'laedt', musikPuffer = null, filmDatei = 'laedt', logoOk = null;
+  let musikStatus = 'laedt', musikPuffer = null, filmDatei = 'laedt', logoOk = null, qrOk = null;
   const bildungListe = {};              // gruppe → [urls]
   let meldungBis = 0;
 
@@ -191,10 +191,17 @@
     })();
     const filmPruefen = (async () => {
       filmDatei = await vorhanden(MEDIEN.film.datei);
-      const c = CUES.find((x) => x.art === 'film'); if (c) { c.medium = filmDatei; zeigeZeile(c); }
+      const c = CUES.find((x) => x.art === 'film');
+      if (c && filmDatei === 'ok') c.dauer = await new Promise((ok) => {   // tatsächliche Filmdauer für das Dashboard
+        const v = document.createElement('video'); v.preload = 'metadata'; v.muted = true;
+        v.onloadedmetadata = () => { ok(v.duration || 0); v.removeAttribute('src'); v.load(); }; v.onerror = () => ok(0);
+        setTimeout(() => ok(0), 8000); v.src = medienUrl(MEDIEN.film.datei);
+      });
+      if (c) { c.medium = filmDatei; zeigeZeile(c); }
     })();
     const bildungLaden = bildungListen();
     const logo = new Image(); logo.onload = () => { logoOk = true; medienTabelle(); }; logo.onerror = () => { logoOk = false; medienTabelle(); }; logo.src = MEDIEN.logo;
+    const qr = new Image(); qr.onload = () => { qrOk = true; medienTabelle(); }; qr.onerror = () => { qrOk = false; medienTabelle(); }; qr.src = MEDIEN.qr;
     await Promise.all([...[0, 1, 2, 3].map(arbeiter), musikLaden, filmPruefen, bildungLaden]);
     vorladen();
     aktualisieren();
@@ -293,7 +300,7 @@
     if (e.art === 'sprache' && e.sprecher === 'KI') return 'Leinwand: KI-Licht, danach automatisch zurück zum vorherigen Bild';
     if (e.art === 'film') return 'Film mit eingebettetem Sprecher und Musik · endet im goldenen Funken · danach startet nichts';
     if (e.art === 'bild') return 'Bild-Impuls ohne Ton · weiche Überblendung';
-    if (e.art === 'musik') return e.aktion === 'an' ? 'Musik blendet ein, läuft in Schleife, unter Sprache abgesenkt' : 'Musik blendet langsam aus';
+    if (e.art === 'musik') return e.aktion === 'an' ? 'Musik blendet ein, läuft in Schleife, unter Sprache abgesenkt, zum Schlussmotiv leicht angehoben' : 'Musik blendet langsam aus';
     return '';
   }
 
@@ -470,6 +477,7 @@
     speicher.set('soll', { motiv: soll.motiv, gruppe: soll.gruppe });
     sendeZustand();
     status.set(c.id, 'gespielt'); statusSpeichern();
+    if (c.e.bild === 'botschaft') musikAnheben();
     if (c.e.bild === 'bildung' && !(bildungListe[c.e.gruppe] || []).length) {
       meldung(`Gruppe ${c.e.gruppe} hat keine Aufnahmen – ${modus === 'test' ? 'die Leinwand zeigt einen Platzhalter (Testmodus).' : 'die Leinwand bleibt beim Funken.'}`, modus === 'test' ? 'warn' : 'info', 5000);
     }
@@ -490,6 +498,13 @@
     src.start(t);
     musik = { src, g, sim: false };
     if (lauf && (lauf.art === 'sprache' || lauf.art === 'sim')) ducken(true);
+  }
+  function musikAnheben() {               // leichte Steigerung zum Schlussmotiv (B7-1), kein eigener Einsatz
+    const db = MEDIEN.musik.schluss_anheben_db || 0;
+    if (!musik || musik.sim || !db) return;
+    const t = ctx.currentTime;
+    musik.g.gain.cancelScheduledValues(t); musik.g.gain.setValueAtTime(musik.g.gain.value, t);
+    musik.g.gain.linearRampToValueAtTime(10 ** (db / 20), t + (MEDIEN.musik.schluss_anheben_s || 8));
   }
   function musikAus(dauer) {
     if (!musik) return;
@@ -516,7 +531,7 @@
       return;
     }
     const auftrag = Math.random().toString(36).slice(2, 10) + Date.now().toString(36);
-    lauf = { c, art: 'film', sim: !!sim, auftrag, t0: performance.now() / 1000, dauer: (lw.geladen && lw.geladen.filmDauer) || 0, bestaetigt: false };
+    lauf = { c, art: 'film', sim: !!sim, auftrag, t0: performance.now() / 1000, dauer: (lw.geladen && lw.geladen.filmDauer) || c.dauer || 0, bestaetigt: false };
     speicher.set('laufend', { id: c.id, art: 'film', auftrag });
     sendeZustand();
     kanal.postMessage({ typ: 'film', an: LW.id, auftrag, t: Date.now(), src: medienUrl(MEDIEN.film.datei), lautstaerke: vol.film, sim: !!sim, simDauer: (MEDIEN.simulation && MEDIEN.simulation.film_s) || 52 });
@@ -732,7 +747,7 @@
     el.querySelector('.status').textContent = st;
     const me = el.querySelector('.medium'); me.textContent = mt; me.className = 'medium' + (mk ? ' ' + mk : '');
     const d = el.querySelector('.dauer');
-    if (c.art === 'film') { const lw = leinwandAktiv(); d.textContent = lw && lw.geladen && lw.geladen.filmDauer ? dauerText(lw.geladen.filmDauer) : '–'; }
+    if (c.art === 'film') { const lw = leinwandAktiv(), fd = (lw && lw.geladen && lw.geladen.filmDauer) || c.dauer; d.textContent = fd ? dauerText(fd) : '–'; }
     else if (c.art === 'bild') d.textContent = c.e.bild === 'bildung' ? `${(bildungListe[c.e.gruppe] || []).length} Dateien` : 'kein Ton';
     else d.textContent = c.dauer ? dauerText(c.dauer) : '–';
   }
@@ -777,7 +792,7 @@
       const wer = c.art === 'sprache' ? c.e.sprecher : c.art === 'film' ? 'Film' : c.art === 'bild' ? 'Bild' : 'Musik';
       const p = startPruefung(c, 'regie');
       const z = cueZustand(c);
-      const dauer = c.art === 'film' ? (leinwandAktiv() && leinwandAktiv().geladen.filmDauer) : c.dauer;
+      const dauer = c.art === 'film' ? (leinwandAktiv() && leinwandAktiv().geladen.filmDauer) || c.dauer : c.dauer;
       $('#goTaste').textContent = `Taste ${c.szene} · ${c.buchstabe}${dauer ? ' · ' + dauerText(dauer) : ''}`;
       const sw = c.e.stichwort ? `<b>Stichwort:</b> ${/^(Direkt|Zu Beginn|Bevor|Nach dem)/.test(c.e.stichwort) ? '' : '… '}${esc(c.e.stichwort)}` : '';
       stich = (c.e.regie_davor ? `<i>${esc(c.e.regie_davor)}</i> ` : '') + sw;
@@ -902,7 +917,8 @@
     };
     const lw = leinwandAktiv();
     const fm = filmMedium();
-    const filmT = fm === 'ok' ? `vorhanden${lw && lw.geladen.filmDauer ? ' · ' + mmss(lw.geladen.filmDauer) : ''}${lw ? (lw.geladen.film === 'ok' ? ' · in der Leinwand geladen' : ' · Leinwand: ' + lw.geladen.film) : ''}` : fm === 'laedt' ? 'wird geprüft' : (fm === 'defekt' ? 'defekt' : 'fehlt') + (modus === 'test' ? ' · wird simuliert' : '');
+    const fd = (lw && lw.geladen.filmDauer) || (CUES.find((x) => x.art === 'film') || {}).dauer;
+    const filmT = fm === 'ok' ? `vorhanden${fd ? ' · ' + mmss(fd) : ''}${lw ? (lw.geladen.film === 'ok' ? ' · in der Leinwand geladen' : ' · Leinwand: ' + lw.geladen.film) : ''}` : fm === 'laedt' ? 'wird geprüft' : (fm === 'defekt' ? 'defekt' : 'fehlt') + (modus === 'test' ? ' · wird simuliert' : '');
     let h = '';
     h += zeile('SMARTy S01–S31', ...grp('S'));
     h += zeile('KI K01–K03', ...grp('K'));
@@ -914,7 +930,7 @@
       h += zeile(`Bildung ${g.gruppe}: ${esc(g.titel)}`, n ? `${n} Dateien${lg ? ` · Leinwand ${lg.ok}/${lg.gesamt}${lg.fehler ? `, ${lg.fehler} defekt` : ''}` : ''}` : `keine Dateien${modus === 'test' ? ' · Platzhalter' : ' · Leinwand bleibt Funke'}`, n ? 'ok-t' : modus === 'test' ? 'sim-t' : 'fehlt-t');
     }
     h += zeile('Logo LogoNeu.png (Original, unverändert)', logoOk === null ? 'prüft' : logoOk ? 'vorhanden' : 'fehlt', logoOk ? 'ok-t' : 'fehlt-t');
-    h += zeile('Kontakt / QR', 'erst nach Freigabe', 'leise');
+    h += zeile('QR-Code Abschlussfolie → www.start-it-smart.de', qrOk === null ? 'prüft' : qrOk ? 'vorhanden' : 'fehlt', qrOk ? 'ok-t' : 'fehlt-t');
     if (BASIS) h += zeile('Medienordner', `PRÜFMEDIEN: ${esc(BASIS)} – nicht für die Show`, 'fehlt-t');
     $('#medienTabelle').innerHTML = h;
     if (!$('#medienListe').hidden) medienListe();
@@ -1061,7 +1077,7 @@
       zustand: () => ({
         ziel: CUES[ziel] ? CUES[ziel].id : 'ENDE', letzter: letzterGestartet,
         lauf: lauf ? { id: lauf.c.id, art: lauf.art, sim: !!lauf.sim, bestaetigt: !!lauf.bestaetigt, stoppAngefordert: !!lauf.stoppAngefordert, verloren: !!lauf.verloren } : null,
-        gestoppt, status: Object.fromEntries(status), soll: { ...soll }, modus, musik: musik ? { sim: !!musik.sim } : null, quellen: quellen.size,
+        gestoppt, status: Object.fromEntries(status), soll: { ...soll }, modus, musik: musik ? { sim: !!musik.sim, pegel: musik.g ? +musik.g.gain.value.toFixed(3) : null } : null, quellen: quellen.size,
         ton: ctx ? ctx.state : 'keiner', leinwand: LW.id, leinwandBereit: !!(leinwandAktiv() && leinwandAktiv().freigegeben),
         medium: Object.fromEntries(CUES.map((c) => [c.id, c.art === 'film' ? filmMedium() : c.medium])), dauer: Object.fromEntries(CUES.map((c) => [c.id, +(c.dauer || 0).toFixed(2)])),
         start: { text: $('#start').textContent.trim(), gesperrt: $('#start').classList.contains('gesperrt'), sim: $('#start').classList.contains('sim'), top: Math.round($('#start').getBoundingClientRect().top) },

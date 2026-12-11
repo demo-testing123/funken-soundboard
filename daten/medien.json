@@ -1,7 +1,7 @@
 {
  "hinweis": "Medien ohne Code tauschen: Datei mit gleichem Namen in den Ordner legen und die Regie neu laden. Bildungsgruppen: alle Fotos (.jpg .jpeg .png .webp) und stummen Videos (.mp4 .webm) im Ordner, in Namensreihenfolge.",
  "film": { "datei": "video/03_F01.mp4" },
- "musik": { "datei": "musik/07_musik.mp3", "einblenden_s": 3, "ausblenden_s": 4, "unter_sprache_db": -12, "schleife": true },
+ "musik": { "datei": "musik/07_musik.mp3", "einblenden_s": 3, "ausblenden_s": 4, "unter_sprache_db": -12, "schleife": true, "schluss_anheben_db": 3, "schluss_anheben_s": 8 },
  "bildung": {
   "standzeit_s": 9,
   "ueberblendung_s": 1.8,
@@ -13,6 +13,7 @@
   ]
  },
  "logo": "logos/LogoNeu.png",
+ "qr": "logos/qr_start-it-smart.svg",
  "lautstaerke": { "sprache": 1.0, "film": 0.9, "musik": 0.35 },
- "simulation": { "zeichen_pro_sekunde": 14, "film_s": 52, "hinweis": "Nur im Testmodus: geschätzte Dauer fehlender Clips, damit der Ablauf geprobt werden kann." }
+ "simulation": { "zeichen_pro_sekunde": 14, "film_s": 51.4, "hinweis": "Nur im Testmodus: geschätzte Dauer fehlender Clips, damit der Ablauf geprobt werden kann." }
 }

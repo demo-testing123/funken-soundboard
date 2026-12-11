@@ -68,8 +68,8 @@
     if (m === 'eroeffnung') return { funke: 1, eroeffnung: 1 };
     if (m === 'bildung') return bildungHatInhalt(gruppe) ? { bildung: 1 } : { funke: 1 };
     if (m === 'netz') return { funke: 1, netz: 1 };
-    if (m === 'botschaft') return { funke: 1, netz: .5, botschaft: 1, abdunkeln: 1 };
-    if (m === 'absender') return { funke: .7, netz: .45, absender: 1, abdunkeln: 1 };
+    if (m === 'botschaft') return { funke: 1, botschaft: 1, abdunkeln: 1 };        // goldener Funke mit Schriftzug auf Nachtblau
+    if (m === 'absender') return { netz: .25, absender: 1 };                        // Abschlussfolie mit QR, ruhiger Grund
     return { funke: 1 };
   }
 
@@ -331,9 +331,9 @@
       d.innerHTML = '<b>PLATZHALTER – NUR IM TESTMODUS</b><span></span><small>Hier erscheinen die freigegebenen Originalaufnahmen dieser Gruppe.</small>';
       d.querySelector('span').textContent = `Gruppe ${g}: ${BIL.titel[g] || ''}`;
     } else {
-      const it = liste[BIL.idx % liste.length];
+      const it = liste[Math.min(BIL.idx, liste.length - 1)];
       d = dia(it, liste.length);
-      if (liste.length > 1) {
+      if (BIL.idx < liste.length - 1) {                    // letztes Bild bleibt stehen (keine Schleife)
         if (it.typ === 'bild') BIL.timer = setTimeout(() => { BIL.idx++; naechstesDia(); }, BIL.standzeit * 1000);
         else d.querySelector('.vg').addEventListener('ended', () => { if (BIL.aktiv === g) { BIL.idx++; naechstesDia(); } });
       }
@@ -578,7 +578,8 @@
     if (Z.film && Z.film.sim && jetzt - Z.film.start >= Z.film.dauer) filmEnde('filmende');
     if (Z.testbildBis && Date.now() > Z.testbildBis) testbildAus();
     const tau = NETZMOTIVE.includes(motiv) ? 2.2 : 1.1, k = 1 - Math.exp(-dt / tau);
-    for (const e of Object.values(EB)) e[0] += (e[1] - e[0]) * k;
+    const kRasch = 1 - Math.exp(-dt / .7);    // Abschluss: Botschaft weicht zügig, erst dann erscheint die Abschlussfolie (keine Textüberlagerung)
+    for (const [n, e] of Object.entries(EB)) e[0] += (e[1] - e[0]) * (n === 'botschaft' && motiv === 'absender' ? kRasch : k);
     for (const e of Object.values(POS)) e[0] += (e[1] - e[0]) * (1 - Math.exp(-dt / 2.4));
     FILM[0] += (FILM[1] - FILM[0]) * (1 - Math.exp(-dt / (FILM[1] > FILM[0] ? .35 : .5)));
     if (document.body.classList.contains('passiv')) return;
@@ -589,7 +590,7 @@
     kiZeichnen(gL, EB.ki[0]);
     funke(gL, EB.funke[0], dt);
     bildungEl.style.opacity = glatt(EB.bildung[0]).toFixed(3);
-    for (const [n, el] of Object.entries(TEXT)) el.style.opacity = glatt(EB[n][0]).toFixed(3);
+    for (const [n, el] of Object.entries(TEXT)) el.style.opacity = (glatt(EB[n][0]) * (n === 'absender' ? 1 - glatt(EB.botschaft[0]) : 1)).toFixed(3);
     const fo = glatt(FILM[0]).toFixed(3);
     const simAn = (Z.film && Z.film.sim) || (VORSCHAU && vorschauFilm);
     video.style.opacity = simAn ? 0 : fo;

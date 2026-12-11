@@ -1,2 +1,0 @@
-Originalaufnahmen dieser Gruppe hier ablegen: Fotos (.jpg .png .webp) und stumme Videos (.mp4 .webm),
-in Namensreihenfolge (01_..., 02_...). Diese Textdatei wird ignoriert.
